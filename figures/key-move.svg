@@ -1,0 +1,96 @@
+<svg class="km" viewBox="0 0 420 234" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="署名鍵 S を施設 K から M 社の HSM へ移す手順の図">
+<!-- R7秋 問2 の鍵の動き（12/22 自作）。段は外の枠の data-step。1 場所／2 図6／3 図6の弱い所／4 作業1／5 作業2・3／6 暗号化／7 復号と登録／8 盗まれても／9 すり替え／10 改ざんに気づく
+     色：金＝署名鍵S、青＝HSM の鍵ペア E・D、赤＝攻撃者。答えが見える段（3・6〜9）は設問を解いた後に出す -->
+<style>
+.km { width: 100%; height: auto; display: block }
+.km text { fill: #f1ebdf; font-size: 15px; font-weight: 600 }
+.km .m { text-anchor: middle }
+.km .t { fill: #f1ebdfcc; font-weight: 400 }
+.km .room { fill: #ffffff08; stroke: #f1ebdf40 }
+.km .dev { fill: #ffffff0d; stroke: #f1ebdf66; stroke-width: 1.2 }
+.km .hsm { fill: #7fb4ff14; stroke: #9cc4ff; stroke-width: 1.6 }
+.km .path { stroke: #f1ebdf40; stroke-width: 1.4; stroke-dasharray: 3 5 }
+.km .media { fill: #2c323c; stroke: #f1ebdf; stroke-width: 1.4 }
+.km .plug { fill: #f1ebdf }
+.km .paper { fill: #f1ebdf }
+.km .paper + text, .km .ink { fill: #15181d }
+.km .red { fill: #ff9384 }
+.km .ok { fill: #8ddcb8 }
+.km .line { fill: none; stroke: #ff9384; stroke-width: 2 }
+.km .bad { fill: #ff93841f; stroke: #ff9384; stroke-width: 1.6 }
+.km .good { fill: none; stroke: #8ddcb8; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+.km .cap { font-size: 16px }
+.km .car { transform: translate(168px, 0); transition: transform .8s ease-in-out }
+[data-step="5"] .km .car, [data-step="6"] .km .car, [data-step="9"] .km .car, [data-step="10"] .km .car { transform: translate(30px, 0) }
+[data-step="4"] .km .car, [data-step="7"] .km .car { transform: translate(306px, 0) }
+.km .f { opacity: 0; transition: opacity .35s ease-out }
+[data-step="1"] .km .a1, [data-step="2"] .km .a2, [data-step="3"] .km .a3, [data-step="4"] .km .a4, [data-step="5"] .km .a5,
+[data-step="6"] .km .a6, [data-step="7"] .km .a7, [data-step="8"] .km .a8, [data-step="9"] .km .a9, [data-step="10"] .km .a10 { opacity: 1 }
+@media (prefers-reduced-motion: reduce) { .km * { transition: none !important } }
+</style>
+<defs>
+  <!-- 鍵：丸に文字、右へ軸と歯。幅 46 高さ 28 -->
+  <g id="km-key"><circle cx="14" cy="14" r="13"/><path d="M26 11 h20 v11 h-5 v-5 h-4 v5 h-5 v-5 h-6 z"/></g>
+  <!-- 錠の付いた箱。幅 58 高さ 34 -->
+  <g id="km-lock"><path d="M50 -1 v-5 a5 5 0 0 1 10 0 v5" fill="none" stroke-width="2.4"/><rect x="47" y="-1" width="16" height="12" rx="2"/></g>
+</defs>
+
+<!-- 場所 -->
+<rect x="6" y="6" width="132" height="184" rx="6" class="room"/>
+<text x="16" y="25">施設K</text>
+<rect x="16" y="34" width="112" height="78" rx="4" class="dev"/>
+<text x="24" y="51" class="t">鍵管理PC</text>
+<rect x="282" y="6" width="132" height="184" rx="6" class="room"/>
+<rect x="282" y="6" width="132" height="184" rx="6" class="bad f a9"/>
+<text x="292" y="25">M社</text><text x="328" y="25" class="t">管理サーバ</text>
+<rect x="292" y="34" width="112" height="78" rx="4" class="hsm"/>
+<text x="300" y="51">HSM</text>
+<line x1="46" y1="150" x2="374" y2="150" class="path"/>
+
+<!-- 施設K の中 -->
+<g class="f a1 a2 a3 a4 a5 a6 a7 a8 a9 a10"><g transform="translate(21 68)"><use href="#km-key" fill="#f0d79a"/><text x="14" y="19.5" class="m ink">S</text></g></g>
+<g class="f a5"><rect x="74" y="66" width="48" height="32" rx="4" fill="none" stroke="#f1ebdf88" stroke-dasharray="4 4"/><text x="98" y="88" class="m" style="font-size:18px">？</text></g>
+<g class="f a6"><g transform="translate(74 68)"><use href="#km-key" fill="#9cc4ff"/><text x="14" y="19.5" class="m ink">E</text></g></g>
+
+<!-- HSM の中 -->
+<g class="f a4 a5 a6 a7 a8 a9 a10"><g transform="translate(350 68)"><use href="#km-key" fill="#5f95e6"/><text x="14" y="19.5" class="m ink">D</text></g></g>
+<g class="f a4"><g transform="translate(299 68)"><use href="#km-key" fill="#9cc4ff"/><text x="14" y="19.5" class="m ink">E</text></g></g>
+<g class="f a7"><g transform="translate(299 68)"><use href="#km-key" fill="#f0d79a"/><text x="14" y="19.5" class="m ink">S</text></g></g>
+
+<!-- 運ぶ物 -->
+<g class="car">
+  <rect x="0" y="126" width="84" height="48" rx="6" class="media"/><rect x="84" y="140" width="9" height="20" class="plug"/>
+  <text x="42" y="155" class="m t f a1">メディア</text>
+  <g class="f a2 a3"><rect x="9" y="133" width="66" height="34" rx="3" fill="#f0d79a22" stroke="#f0d79a"/><text x="42" y="155" class="m">圧縮 S</text></g>
+  <g class="f a4 a5 a10"><g transform="translate(19 136)"><use href="#km-key" fill="#9cc4ff"/><text x="14" y="19.5" class="m ink">E</text></g></g>
+  <g class="f a6 a7 a8"><g transform="translate(9 136)"><rect x="0" y="0" width="54" height="30" rx="3" fill="#9cc4ff22" stroke="#9cc4ff" stroke-width="1.6"/><g transform="translate(5 1)"><use href="#km-key" fill="#f0d79a"/><text x="14" y="19.5" class="m ink">S</text></g><use href="#km-lock" fill="#9cc4ff" stroke="#9cc4ff"/></g></g>
+  <g class="f a9"><g transform="translate(19 136)"><use href="#km-key" fill="#ff9384"/><text x="14" y="19.5" class="m ink">E'</text></g></g>
+</g>
+
+<!-- 図6：紙のパスワード -->
+<g class="f a2 a3"><rect x="176" y="84" width="68" height="34" rx="2" class="paper"/><text x="210" y="106" class="m">紙：PW</text></g>
+<g class="f a3"><rect x="156" y="72" width="112" height="112" rx="8" class="bad"/><text x="212" y="58" class="m red">まとめて盗難</text></g>
+<!-- 盗まれても -->
+<g class="f a8"><rect x="156" y="112" width="112" height="72" rx="8" class="line"/><text x="212" y="80" class="m red">盗難</text><text x="212" y="101" class="m">D が無い</text></g>
+<!-- すり替え -->
+<g class="f a9"><rect x="150" y="14" width="120" height="86" rx="8" class="bad"/><text x="210" y="33" class="m red">攻撃者</text>
+  <g transform="translate(157 50)"><use href="#km-key" fill="#ff9384"/><text x="14" y="19.5" class="m ink">D'</text></g>
+  <text x="203" y="70">→</text><g transform="translate(220 50)"><use href="#km-key" fill="#f0d79a"/><text x="14" y="19.5" class="m ink">S</text></g>
+  <path d="M282 122 H132" class="line"/><path d="M140 116 l-8 6 l8 6" class="line"/><text x="210" y="117" class="m red">すり替え</text></g>
+<!-- 気づく -->
+<g class="f a10"><rect x="22" y="118" width="100" height="62" rx="8" class="good"/><path d="M158 78 l9 10 l18 -21" class="good"/><text x="194" y="84" class="ok">改ざん検知</text></g>
+
+<!-- 一行の説明 -->
+<g class="cap-g">
+<text x="210" y="218" class="m cap f a1">署名鍵Sを、施設KからHSMへ移したい</text>
+<text x="210" y="218" class="m cap f a2">図6：圧縮したSと、パスワードの紙を一緒に運ぶ</text>
+<text x="210" y="218" class="m cap f a3">二つがそろうと、Sを取り出せてしまう</text>
+<text x="210" y="218" class="m cap f a4">作業1：HSMの中で鍵ペアを作り、Eだけ外へ</text>
+<text x="210" y="218" class="m cap f a5">作業2・3：Eが施設Kに着いた。次は？</text>
+<text x="210" y="218" class="m cap f a6">SをEで暗号化して、メディアに入れる</text>
+<text x="210" y="218" class="m cap f a7">HSMの中で、Dを使って復号し、Sを登録</text>
+<text x="210" y="218" class="m cap f a8">DはHSMの外に出ないので、開けられない</text>
+<text x="210" y="218" class="m cap f a9">E'で暗号化すると、攻撃者のD'で開く</text>
+<text x="210" y="218" class="m cap f a10">改良：HSMの機能で、書換えに気づく</text>
+</g>
+</svg>

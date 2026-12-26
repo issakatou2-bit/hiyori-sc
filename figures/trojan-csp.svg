@@ -1,0 +1,89 @@
+<svg class="tz" viewBox="0 0 560 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="トロイアの木馬と、CSP の self を並べた図">
+<!-- R7秋 問1 の一句の図（12/13 自作）。段階は外の枠の data-step（1 木馬は城の外／2 城の中へ・兵が見える／3 S サービスと並べる／4 直し方） -->
+<style>
+.tz { width: 100%; height: auto; display: block }
+.tz text { fill: #f1ebdf; font-size: 13px }
+.tz .tz-s { font-size: 11px; fill: #f1ebdfaa }
+.tz .tz-c { font-size: 12px }
+.tz .tz-gold { fill: #f0d79a }
+.tz .tz-red { fill: #ff9384 }
+.tz .tz-ok { fill: #8ddcb8 }
+.tz .tz-box { fill: #ffffff0a; stroke: #f1ebdf55; stroke-width: 1.2 }
+.tz .tz-dash { fill: #ffffff08; stroke: #f0d79a99; stroke-width: 1.2; stroke-dasharray: 5 4 }
+.tz .tz-wall { fill: #4a505b; stroke: #f1ebdf55 }
+.tz .tz-house { fill: #2b3039; stroke: #f1ebdf33 }
+.tz .tz-horse { fill: #b98a52; stroke: #6b4a26; stroke-width: 1.2 }
+.tz .tz-wheel { fill: #6b4a26 }
+.tz .tz-man { fill: #d55345 }
+.tz .tz-ground { stroke: #f1ebdf44; stroke-width: 1.2 }
+.tz .tz-file { fill: #f1ebdf; stroke: #15181d }
+.tz-horse-g { transform: translate(14px, 118px); transition: transform 1.6s ease-in-out }
+[data-step="2"] .tz-horse-g, [data-step="3"] .tz-horse-g, [data-step="4"] .tz-horse-g { transform: translate(150px, 118px) }
+.tz-fade { opacity: 0; transition: opacity .6s ease-out }
+[data-step="1"] .tz-on1, [data-step="2"] .tz-on2, [data-step="3"] .tz-on2, [data-step="4"] .tz-on2,
+[data-step="3"] .tz-on3, [data-step="4"] .tz-on3, [data-step="4"] .tz-on4 { opacity: 1 }
+[data-step="4"] .tz-off4 { opacity: 0 }
+@media (prefers-reduced-motion: reduce) { .tz * { transition: none !important } }
+</style>
+
+<!-- 左：トロイア -->
+<text x="8" y="20" class="tz-gold">トロイア</text>
+<text x="72" y="20" class="tz-s">物語は前12世紀ごろ</text>
+<line x1="4" y1="206" x2="272" y2="206" class="tz-ground"/>
+<rect x="128" y="62" width="140" height="144" class="tz-box"/>
+<path d="M128 62 v-8 h10 v8 h10 v-8 h10 v8 h10 v-8 h10 v8" fill="none" stroke="#f1ebdf55"/>
+<rect x="128" y="62" width="12" height="52" class="tz-wall"/>
+<text x="118" y="132" class="tz-s" text-anchor="end">門</text>
+<rect x="160" y="74" width="26" height="24" class="tz-house"/>
+<rect x="196" y="70" width="30" height="28" class="tz-house"/>
+<rect x="234" y="76" width="24" height="22" class="tz-house"/>
+<text x="196" y="112" class="tz-s" text-anchor="middle">城の中</text>
+
+<g class="tz-horse-g">
+  <rect x="0" y="72" width="84" height="6" rx="2" class="tz-wheel"/>
+  <circle cx="12" cy="82" r="5" class="tz-wheel"/><circle cx="72" cy="82" r="5" class="tz-wheel"/>
+  <rect x="14" y="50" width="6" height="22" class="tz-horse"/><rect x="26" y="50" width="6" height="22" class="tz-horse"/>
+  <rect x="50" y="50" width="6" height="22" class="tz-horse"/><rect x="62" y="50" width="6" height="22" class="tz-horse"/>
+  <path d="M10 40 q-8 4 -6 16" fill="none" stroke="#6b4a26" stroke-width="3"/>
+  <rect x="8" y="28" width="66" height="26" rx="8" class="tz-horse"/>
+  <path d="M60 34 L72 6 L84 10 L74 38 Z" class="tz-horse"/>
+  <rect x="70" y="0" width="24" height="13" rx="4" class="tz-horse"/>
+  <circle cx="86" cy="5" r="1.6" fill="#15181d"/>
+  <g class="tz-fade tz-on2">
+    <circle cx="24" cy="41" r="4.5" class="tz-man"/><circle cx="40" cy="41" r="4.5" class="tz-man"/><circle cx="56" cy="41" r="4.5" class="tz-man"/>
+  </g>
+</g>
+
+<text x="8" y="236" class="tz-c tz-fade tz-on1">ギリシア軍は木馬を残し、帰ったふり</text>
+<text x="8" y="236" class="tz-c tz-fade tz-on2">城の人が自分で中へ。夜、中の兵が門を開けた</text>
+
+<line x1="282" y1="10" x2="282" y2="244" stroke="#f1ebdf22"/>
+
+<!-- 右：S サービス（段階3から） -->
+<g class="tz-fade tz-on3">
+  <text x="292" y="20" class="tz-gold">S サービス（R7秋 問1）</text>
+  <rect x="290" y="92" width="62" height="56" class="tz-box"/>
+  <text x="321" y="116" text-anchor="middle">CSP</text>
+  <text x="321" y="134" class="tz-s" text-anchor="middle">'self'</text>
+  <text x="321" y="164" class="tz-s" text-anchor="middle">＝門番</text>
+  <text x="292" y="184" class="tz-c tz-ok">場所 ✓</text>
+  <text x="292" y="200" class="tz-s tz-off4 tz-fade tz-on3">中身は見ない</text>
+
+  <rect x="362" y="58" width="190" height="148" class="tz-dash"/>
+  <text x="372" y="78">同じオリジン</text>
+  <text x="372" y="94" class="tz-s">＝城の中</text>
+  <path d="M436 110 h26 l10 10 v38 h-36 Z" class="tz-file"/>
+  <path d="M462 110 v10 h10" fill="none" stroke="#15181d"/>
+  <text x="454" y="144" text-anchor="middle" style="fill:#d55345;font-size:12px;font-weight:700">&lt;/&gt;</text>
+  <text x="454" y="178" class="tz-c tz-red" text-anchor="middle">攻撃者が置いた</text>
+  <text x="454" y="194" class="tz-c tz-red" text-anchor="middle">スクリプト＝木馬</text>
+  <path d="M354 120 h76" fill="none" stroke="#8ddcb8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M424 115 l7 5 l-7 5" fill="none" stroke="#8ddcb8" stroke-width="1.5"/>
+</g>
+
+<!-- 段階4：直し方（設問3(1) の答え合わせで出す） -->
+<g class="tz-fade tz-on4">
+  <text x="292" y="200" class="tz-c tz-ok">中身 ✓</text>
+  <text x="8" y="262" class="tz-ok">直し方：入れる前に中身を確かめる（拡張子＋実際のファイル形式）</text>
+</g>
+</svg>

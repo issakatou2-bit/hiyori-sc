@@ -1,0 +1,147 @@
+
+.theater { display: grid; gap: 14px; min-width: 0 }
+.theater .row { margin-top: 0 }
+.th-head { align-items: center }
+.th-head strong { color: var(--ink); font: 800 18px/1.4 var(--head-font); letter-spacing: .04em }
+.th-head .num { margin-left: auto }
+.th-lead h2 { margin: 0; font: 800 26px/1.4 var(--head-font); letter-spacing: .06em }
+.th-lead p { margin: 4px 0 0; color: var(--sub) }
+.th-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px }
+.th-card { display: grid; padding: 0; border: 2px solid var(--ink); background: var(--card); text-align: left; color: var(--ink); font: inherit; cursor: pointer }
+.th-card-art { height: 170px; overflow: hidden; background-size: cover; background-position: center; display: grid; justify-items: center; align-items: start }
+.th-card-art img { width: 210px; margin-top: 8px }
+.th-card-text { display: grid; gap: 2px; padding: 10px 14px 12px; border-top: 2px solid var(--ink) }
+.th-card-text small, .th-card-text i { font: 700 13px/1.5 var(--num-font); color: var(--attack) }
+.th-card-text i { color: var(--sub) }
+.th-card-text strong { font: 800 20px/1.4 var(--head-font) }
+.th-card-text span { font-size: 14px; color: var(--sub) }
+.th-card:hover, .th-card:focus-visible { background: var(--mark-soft) }
+
+
+.th-scene { position: relative; height: min(56vh, 420px); min-height: 320px; overflow: hidden; background-size: cover; background-position: center; border: 2px solid var(--ink); cursor: pointer }
+.th-actor { position: relative }
+.th-actor img { display: block; width: 100% }
+.th-tag { position: absolute; left: 0; bottom: 0; padding: 1px 12px; background: var(--shield); color: #fff; font: 700 13px/1.8 var(--label-font); letter-spacing: .06em }
+:root[data-theme="dark"] .th-tag { color: #101216 }
+.th-scene .th-actor { width: 300px; margin: 14px auto 0 }
+.th-scene .th-tag { display: none }
+.th-talk { position: absolute; left: 0; right: 0; bottom: 0; min-height: 104px; padding: 12px 20px 16px; background: #101216ee; color: #f4eee0; border-top: 3px solid #f0b13a }
+.th-talk small { font: 700 13px/1.6 var(--label-font); letter-spacing: .14em; color: #f0b13a }
+.th-talk.you { border-top-color: #43c0b0 }
+.th-talk.you small { color: #43c0b0 }
+.th-line { margin: 0; font: 700 18px/1.7 var(--talk-font) }
+
+
+.th-gate { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px 18px; align-items: start }
+.th-visitor { display: grid; gap: 8px }
+.th-visitor .th-actor { height: 220px; overflow: hidden; border: 2px solid var(--ink); background: #d8d2c4 }
+.th-visitor .th-line { font-size: 15px; min-height: 3.4em }
+.th-desk { display: grid; gap: 10px; min-width: 0 }
+.th-cert-wrap { position: relative }
+.th-cert { border: 2px solid var(--ink); background: var(--card); padding: 0 0 4px }
+.th-cert-title { padding: 4px 14px; background: var(--ink); color: var(--card); font: 700 13px/1.7 var(--label-font); letter-spacing: .2em }
+.th-field { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; align-items: baseline; width: 100%; min-height: 46px; padding: 9px 14px; border: 0; border-bottom: 1px solid var(--hair); background: transparent; color: var(--ink); text-align: left; font: inherit; cursor: pointer }
+.th-desk > .th-field { border: 2px solid var(--ink); background: var(--paper) }
+.th-field span { font: 500 13px/1.5 var(--label-font); color: var(--sub) }
+.th-field b { font: 700 15px/1.5 var(--num-font), var(--label-font); overflow-wrap: anywhere }
+.th-field.off { cursor: default }
+.th-field.off b { font: 400 13px/1.5 var(--label-font); color: var(--sub) }
+.th-field:hover:enabled { background: var(--mark-soft) }
+.th-field[aria-pressed="true"] { background: var(--mark-soft); box-shadow: inset 6px 0 0 var(--mark) }
+.th-field:disabled { color: var(--ink); cursor: default }
+.th-field.bad { background: var(--attack-soft); box-shadow: inset 6px 0 0 var(--attack) }
+.th-field.bad b::after { content: " ← ここ"; color: var(--attack-ink); font: 700 13px/1.5 var(--label-font); white-space: nowrap }
+.th-field.miss b { text-decoration: line-through }
+.th-memo { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; margin: 0; padding: 10px 14px; border-left: 4px solid var(--shield); background: var(--shield-soft) }
+.th-memo dt { font: 700 13px/1.8 var(--label-font); color: var(--sub) }
+.th-memo dd { margin: 0; font: 700 15px/1.6 var(--num-font), var(--label-font); overflow-wrap: anywhere }
+.th-memo dd span { display: inline-block; margin-right: 1.4em }
+.th-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.th-choices[hidden] { display: none }
+.th-choices button { min-height: 56px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font: 800 18px/1.3 var(--head-font); cursor: pointer }
+.th-stop:enabled { background: var(--attack); border-color: var(--attack); color: #fff }
+.th-pass:enabled { background: var(--shield); border-color: var(--shield); color: #fff }
+:root[data-theme="dark"] :is(.th-stop, .th-pass):enabled { color: #101216 }
+.th-choices button:disabled { border-style: dotted; color: var(--sub); font-size: 15px; cursor: default }
+.th-stamp { display: none }
+.th-stamp.on { position: absolute; right: 18px; top: 50%; display: grid; place-items: center; width: 104px; height: 104px; margin-top: -52px; border: 6px double currentColor; border-radius: 50%; font: 800 58px/1 var(--head-font); rotate: -10deg; pointer-events: none; animation: stamp .16s ease-out both }
+.th-stamp.on.rest { top: -12px; right: 10px; width: 58px; height: 58px; margin: 0; border-width: 3px; background: var(--card); font-size: 30px; animation: none }  
+.th-stamp.stop { color: var(--attack) }
+.th-stamp.pass { color: var(--shield) }
+.th-after:not(:empty) { display: grid; gap: 10px; border-top: 2px solid var(--ink); padding-top: 14px }
+.th-after p { margin: 0 }
+.th-field span small { display: block; font-size: 13px; color: var(--sub) }
+
+
+.th-goal { border-left: 6px solid var(--mark); padding: 2px 14px }
+.th-goal strong { font: 800 22px/1.4 var(--head-font) }
+.th-goal p { margin: 2px 0 0 }
+.th-goal .th-swap { font-weight: 700; color: var(--attack) }
+.th-way { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none }
+.th-way li { position: relative; display: grid; place-items: center; min-height: 54px; border: 2px solid var(--ink); background: var(--paper); font: 700 14px/1.5 var(--label-font); text-align: center }
+.th-way li + li::before { content: "→"; position: absolute; left: -20px; top: 50%; translate: 0 -50%; font-weight: 800 }
+.th-way b { min-height: 1.5em }
+.th-way .ok { color: var(--shield) }
+.th-way .ng { color: var(--attack) }
+.th-parcel { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 18px; align-items: start }
+.th-bench { display: grid; gap: 14px; min-width: 0 }
+.th-slot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0 }
+.th-slot legend { padding: 0 0 6px; font: 700 14px/1.6 var(--label-font) }
+.th-key { display: grid; align-content: center; min-height: 60px; padding: 8px 12px; border: 2px solid var(--ink); border-left-width: 8px; background: var(--card); color: var(--ink); text-align: left; font: inherit; cursor: pointer }
+.th-key.herPub, .th-key.myPub { border-left-color: var(--shield) }
+.th-key.myPriv { border-left-color: var(--attack) }
+.th-key.common { border-left-color: var(--mark) }
+.th-key b { font: 700 15px/1.5 var(--label-font) }
+.th-key small { font-size: 13px; line-height: 1.4; color: var(--sub) }
+.th-key:hover:enabled { background: var(--mark-soft) }
+.th-key[aria-pressed="true"] { background: var(--ink); color: var(--card) }
+.th-key[aria-pressed="true"] small { color: var(--card) }
+.th-key[aria-pressed="true"] b::before { content: "✓ " }
+.th-slot:disabled .th-key { cursor: default }
+.th-slot:disabled .th-key[aria-pressed="false"] { opacity: .45 }
+.th-bench .primary:disabled { opacity: .45; cursor: default; transform: none }
+.th-bench .primary[hidden] { display: none }
+.th-route { margin: 0; padding: 0; list-style: none }
+.th-route li { display: grid; grid-template-columns: 8.5em 1.6em minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 9px 10px; border-bottom: 1px solid var(--hair); animation: paper-in .2s ease-out both }
+.th-route small { font: 700 13px/1.5 var(--label-font); color: var(--sub) }
+.th-route .mk { font-weight: 800 }
+.th-route .ok .mk { color: var(--shield) }
+.th-route .ng { background: var(--attack-soft) }
+.th-route .ng .mk { color: var(--attack) }
+
+
+.th-end { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: center }
+.th-end .th-actor { height: 300px; overflow: hidden }
+.th-end .big { font: 800 64px/1 var(--num-font) }
+.th-end .big small { font-size: 26px; color: var(--sub) }
+.th-end p { margin: 8px 0 0 }
+.th-end .th-weak { font-weight: 700; color: var(--attack) }
+.th-end .th-take { font: 800 20px/1.6 var(--head-font); border-left: 6px solid var(--mark); padding-left: 14px }
+
+@media (max-width: 620px) {
+  .th-gate, .th-parcel { grid-template-columns: minmax(0, 1fr); gap: 10px }
+  .th-visitor { grid-template-columns: 92px minmax(0, 1fr); align-items: center }
+  .th-visitor .th-actor { height: 92px }
+  .th-visitor .th-actor { border-bottom: 0 }
+  .th-visitor .th-tag { display: none }
+  .th-visitor[data-tag]::before { content: attr(data-tag); grid-column: 1 / -1; justify-self: start; padding: 0 12px; background: var(--shield); color: #fff; font: 700 13px/1.8 var(--label-font) }
+  :root[data-theme="dark"] .th-visitor[data-tag]::before { color: #101216 }
+  .th-head strong { order: 3; width: 100% }
+  .th-gate .th-memo { order: -1 }
+  .th-gate .th-visitor { order: -2 }
+  .th-gate .th-memo { padding: 6px 10px }
+  .th-field { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 10px; min-height: 48px }
+  .th-field b, .th-memo dd { font-size: 14px; line-height: 1.5 }
+  .th-choices { position: sticky; bottom: 0; padding: 8px 0; background: var(--card); z-index: 2 }
+  .th-memo :is(dt:first-child, dt:first-child + dd) { grid-column: 1 / -1 }  
+  .th-after:not(:empty) { position: sticky; bottom: 0; padding: 10px 0; background: var(--card); z-index: 2 }
+  .th-after .verdict { font-size: 22px }
+  .th-after .verdict .mk { width: 38px; height: 38px; font-size: 20px }
+  .th-field span small { display: inline; margin-left: 10px }
+  .th-route li { grid-template-columns: 1.6em minmax(0, 1fr) }
+  .th-route small { grid-column: 1 / -1 }
+  .th-end { grid-template-columns: minmax(0, 1fr) }
+  .th-end .th-actor { height: 170px; width: 170px }
+  .th-scene .th-actor { width: 250px }
+}
+@media (prefers-reduced-motion: reduce) { .th-stamp.on, .th-route li { animation: none } }
