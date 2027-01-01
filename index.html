@@ -697,6 +697,7 @@ body:has(.novel-scene) .teacher, body:has(.novel-scene) .stats, body:has(.novel-
 .novel-logic .choice:hover:not(:disabled) { background: #fff; transform: translateY(-2px) }
 .novel-logic .choice.kept { position: relative; box-shadow: inset 0 0 0 2px #3a9d6e; cursor: default }
 .novel-logic .choice.kept::after { content: "合っている"; position: absolute; top: 4px; right: 6px; padding: 0 6px; color: #fff; background: #3a9d6e; font-size: 13px }
+.novel-logic .swap { min-height: 1.6em; margin: 6px 0 0; color: #e9e4d6; font-size: 14px; line-height: 1.6 }
 .novel-logic .go { margin-top: 8px; min-height: 44px; padding: 6px 22px; border: 0; background: var(--amber); color: #08090d; font-weight: 700; letter-spacing: .1em }
 .novel-logic .go:disabled { opacity: .35 }
 .novel-word-slots { display: flex; gap: 8px; margin: 10px 0 }
@@ -981,7 +982,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
 .stats .exam { display: inline-flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap }
 .stats .exam small { font-size: 13px; letter-spacing: .06em }
 .stats .goal { font-size: 13px; letter-spacing: .04em }
-.stats .unsaved { color: var(--attack) }
+.stats .unsaved { color: var(--attack); cursor: pointer }
 
 .redo { display: table; margin-top: 8px; padding: 10px 16px; min-height: 44px; border: 0; border-radius: 0; background: var(--ink); color: var(--card); font: 700 15px/1.4 var(--label-font); letter-spacing: .04em }
 .redo:hover { background: var(--shield); color: #fff }
@@ -1272,29 +1273,95 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
-  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 
   let Q = [], CASES = [], INC = [], VOICE = {}, sample = null, docRef = null, saving = Promise.resolve(), dirty = false;
   const emptyP = () => ({ q: {}, days: {}, mocks: [], b: {}, inc: {}, novel: {}, done: {}, theater: {}, pair: {}, talk: [], at: {}, solo: {} });
   let P = emptyP();
+  let kept = true, base = null, sent = [];  // kept：この端末に残せたか。base：置き場と最後にそろえた時の記録。sent：この画面から出した書き込みの控え
   const save = () => {
     P.t = Date.now();
-    lsSet('sc-progress', P);
-    if (!docRef) return;
-    if (dirty) return; dirty = true;
-    saving = saving.then(async () => { dirty = false; try { await docRef.set(JSON.parse(JSON.stringify(P))); showSaved(true); } catch (e) { console.warn('保存できませんでした', e); showSaved(false); } });
+    kept = lsSet('sc-progress', P);
+    if (docRef) queueSync(); else if (!kept) showSaved(false);
   };
-  const showSaved = ok => { $('stSave').hidden = ok; };
+  function queueSync() {
+    if (dirty) return; dirty = true;
+    saving = saving.then(async () => {
+      dirty = false; const slow = setTimeout(() => showSaved(false), 12000);
+      try {
+        if (await sync()) { refreshStats(); fillHero(); if (novelListShown?.isConnected) novelList(); }
+        showSaved(true);
+      } catch (e) { console.warn('保存できませんでした', e); why = e?.message === 'timeout' ? '置き場の返事がありません。開き直すと直ることがあります' : [docStep, e?.code, e?.message || e].filter(Boolean).join(' '); showSaved(false); }
+      clearTimeout(slow);
+    });
+  }
+  const ONLY_HERE = $('stSave').textContent;
+  const showSaved = ok => { $('stSave').hidden = ok; $('stSave').textContent = (kept ? ONLY_HERE : '記録を残せていません。このページを閉じないでください') + (why && window.claude ? '（' + why + '）' : ''); again(ok); };
+  let retryT = 0, retryMs = 30000, why = '', docStep = '';
+  $('stSave').addEventListener('click', () => docRef ? queueSync() : connect());  // 押すと、すぐつなぎ直す
+  function again(ok) {
+    clearTimeout(retryT); if (ok) { retryMs = 30000; return; }
+    if (!window.claude) return;
+    retryT = setTimeout(() => docRef ? queueSync() : connect(), retryMs); retryMs = Math.min(retryMs * 2, 300000);
+  }
+  const clone = x => JSON.parse(JSON.stringify(x)), plain = x => x && typeof x === 'object' && !Array.isArray(x);
+  const canon = x => JSON.stringify(x, (k, v) => plain(v) ? Object.fromEntries(Object.entries(v).sort((a, b) => a[0] < b[0] ? -1 : 1)) : v);
+  const same = (a, b) => canon(a) === canon(b);
+  const within = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('timeout')), ms))]);
+  async function sync() {
+    docStep = '読む';
+    const snap = await within(docRef.get(), 10000);
+    if (snap.metadata?.fromCache) throw new Error('置き場の今の記録を読めていません');  // 古い写しに合わせて書くと、ほかの端末の分を消す
+    const there = snap.exists ? clone(snap.data()) : null, body = p => canon({ ...p, t: 0, w: 0 });
+    const own = there?.w && sent.find(x => x.w === there.w); if (own) base = own;  // 置き場にあるのは、自分の書き込み
+    const before = body(P);
+    if (there) adopt(P, merge3(base, P, there));
+    const took = body(P) !== before; if (took) kept = lsSet('sc-progress', P);
+    if (there ? body(P) === body(mergeP(there, there)) : !Object.keys(P.days).length && !Object.keys(P.at).length) { base = clone(P); return took; }
+    const mine = { ...clone(P), w: Math.random().toString(36).slice(2) }; sent = [...sent.slice(-7), mine];
+    docStep = '書く'; let late = false; const put = docRef.set(mine); put.then(() => late && queueSync(), () => {});  // 遅れて届いたら、もう一度そろえる
+    try { await within(put, 30000); } catch (e) { late = true; throw e; }
+    base = mine;
+    return took;
+  }
+  function adopt(a, b) {
+    for (const k in a) if (!(k in b)) delete a[k];
+    for (const k in b) if (plain(a[k]) && plain(b[k])) adopt(a[k], b[k]); else a[k] = b[k];
+  }
+  const tries = x => (x.n || 0) + (x.r || 0) + (x.w || 0) + Object.values(plain(x.s) ? x.s : {}).reduce((a, b) => a + b, 0);
+  const older = (x, y) => { if (!plain(x) || !plain(y)) return false; const a = x.t || x.l || x.d || '', b = y.t || y.l || y.d || ''; return a < b || (a === b && tries(x) < tries(y)); };
+  function merge3(was, mine, there) {
+    const out = mergeP(mine, there); if (!was) return out;
+    const settle = (o, w = {}, m = {}, h = {}) => { for (const id in o) if (id in m && id in h) { if (same(m[id], w[id])) o[id] = older(h[id], m[id]) ? m[id] : h[id]; else if (same(h[id], w[id])) o[id] = m[id]; } };
+    for (const k of ['q', 'at', 'inc', 'novel', 'theater', 'pair']) settle(out[k], was[k], mine[k], there[k]);
+    for (const k of ['b', 'solo']) for (const c in out[k]) settle(out[k][c], was[k]?.[c], mine[k]?.[c], there[k]?.[c]);
+    for (const id in out.q) { const w = was.q?.[id] || {}, m = mine.q?.[id], h = there.q?.[id]; if (m && h && !same(m, w) && !same(h, w)) for (const k of ['r', 'w']) out.q[id] = { ...out.q[id], [k]: Math.max(m[k], h[k], m[k] + h[k] - (w[k] || 0)) }; }
+    firsts(out.q, mine.q, there.q);
+    for (const k of ['days', 'done']) for (const d in out[k]) { const m = mine[k]?.[d] || 0, h = there[k]?.[d] || 0; out[k][d] = Math.max(m, h, m + h - (was[k]?.[d] || 0)); }
+    const has = (p, k) => (p.talk || []).some(x => x.k === k), talk = new Map([...(there.talk || []), ...(mine.talk || [])].map(x => [x.k, x]));
+    out.talk = [...talk.values()].filter(x => !has(was, x.k) || (has(mine, x.k) && has(there, x.k))).sort((a, b) => b.k - a.k).slice(0, TALK_KEEP);  // 片方で「忘れてもらう」を押した物は戻さない
+    return out;
+  }
+  const firstSeen = (x, y) => { const dx = x.n1 || '', dy = y.n1 || ''; return dx === dy ? (firstTry(y) === 0 ? y : x) : dx < dy ? x : y; };
+  const withFirst = ({ n1, ...rest }, e) => ({ ...rest, f: firstTry(e), ...(e.n1 ? { n1: e.n1 } : {}) });
+  function firsts(q, a = {}, b = {}) {
+    for (const id in q) {
+      const x = a[id], y = b[id]; if (!x || !y) continue;
+      if ((x.n1 || '') === (y.n1 || '') && firstTry(x) === firstTry(y)) continue;
+      q[id] = withFirst(q[id], firstSeen(x, y));
+    }
+  }
   function mergeP(a, b) {
     const [old, now] = (a.t || 0) > (b.t || 0) ? [b, a] : [a, b], out = { ...emptyP(), ...old, ...now };  // 時刻の無い昔の記録どうしは、置き場（b）を取る
-    for (const k of ['inc', 'novel', 'theater', 'pair']) out[k] = { ...old[k], ...now[k] };
+    for (const k of ['inc', 'novel', 'theater', 'pair']) { out[k] = { ...old[k], ...now[k] }; for (const id in old[k]) if (older(out[k][id], old[k][id])) out[k][id] = old[k][id]; }
     for (const k of ['q', 'at', 'days', 'done', 'b']) out[k] = { ...old[k], ...now[k] };
     for (const id in old.q) { const o = old.q[id], n = out.q[id]; if (o.l > n.l || (o.l === n.l && o.r + o.w > n.r + n.w)) out.q[id] = o; }
+    firsts(out.q, old.q, now.q);
     for (const id in old.at) if (old.at[id].t > out.at[id].t) out.at[id] = old.at[id];
     for (const k of ['days', 'done']) for (const d in old[k]) out[k][d] = Math.max(old[k][d], out[k][d]);
     for (const c in old.b) out.b[c] = { ...old.b[c], ...(now.b || {})[c] };
     out.solo = { ...now.solo }; for (const c in old.solo) out.solo[c] = { ...old.solo[c], ...(now.solo || {})[c] };
-    out.mocks = [...new Map([...(old.mocks || []), ...(now.mocks || [])].map(m => [JSON.stringify(m), m])).values()];
+    out.mocks = [...new Map([...(old.mocks || []), ...(now.mocks || [])].map(m => [canon(m), m])).values()];
     return out;
   }
   let connecting = false;
@@ -1302,41 +1369,42 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     if (docRef || connecting) return;
     connecting = true;
     try {
-      const [db, user] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]);
-      const uid = db && user && await user.id(); if (!uid) { showSaved(false); return; }
+      const [db, user] = await within(Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]), 20000);
+      const uid = db && user && await within(user.id(), 10000); if (!uid) { why = (!db ? '置き場' : !user ? '本人の確認' : '本人の番号') + 'が出ません。開き直すと直ることがあります'; showSaved(false); return; }
       const ref = db.doc('data/users/' + uid + '/progress');
-      const snap = await Promise.race([ref.get(), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 10000))]);
-      const there = snap.exists ? snap.data() : null, had = there ? JSON.stringify(mergeP(there, there)) : '';
-      if (there) P = mergeP(P, there);
-      docRef = ref; showSaved(true); refreshStats(); fillHero();
-      if (JSON.stringify(P) !== had && (there || Object.keys(P.days).length || Object.keys(P.at).length)) save(); else lsSet('sc-progress', P);
-      if (novelListShown?.isConnected) novelList();
-    } catch (e) { console.warn('記録の場所につながりません', e); showSaved(false); }
+      docRef = ref; refreshStats(); fillHero(); queueSync();  // 読めてから書く、は sync() が毎回守る
+    } catch (e) { console.warn('記録の場所につながりません', e); why = 'つなぐ ' + (e?.code || '') + ' ' + (e?.message || e); showSaved(false); }
     finally { connecting = false; }
   }
-  addEventListener('online', () => docRef ? save() : connect());
+  addEventListener('online', () => docRef ? queueSync() : connect());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && docRef) queueSync(); });  // 戻って来た時に、ほかの端末で進めた分を取り込む
   const countSolved = () => { const t = today(); P.days[t] = (P.days[t] || 0) + 1; };
   const GAP_DAYS = [1, 1, 3, 7, 14, 30];  // 続けて当たった回数ごとの、次に出すまでの日数
-  let CARDS = [], GROUP = {};
+  let CARDS = [], GROUP = {}, TURN = {};
+  const setTurn = () => {
+    const l = [...new Set(Q.map(q => q.exam))].filter(e => /^\d/.test(e)).sort((a, b) => b.slice(0, 4) - a.slice(0, 4) || b.endsWith('a') - a.endsWith('a'));
+    TURN = Object.fromEntries(l.map((e, i) => [e, i + 2 < 3 ? 50 : i + 2]));
+  };
+  const turn = q => TURN[q.exam] ?? 99;
   const cardId = q => q.twin || q.id;
-  const groupQuestions = () => { GROUP = {}; CARDS = Q.filter(q => !q.twin); for (const q of [...CARDS, ...Q.filter(q => q.twin)]) (GROUP[cardId(q)] ||= []).push(q); };
+  const groupQuestions = () => { setTurn(); GROUP = {}; CARDS = Q.filter(q => !q.twin); for (const q of [...CARDS, ...Q.filter(q => q.twin)]) (GROUP[cardId(q)] ||= []).push(q); };
   const rec = q => {
     const l = (GROUP[cardId(q)] || [q]).map(x => P.q[x.id]).filter(Boolean); if (l.length < 2) return l[0];
-    const s = l.reduce((a, b) => (b.l || '') > (a.l || '') ? b : a);
-    return l.some(x => firstTry(x) === 0) ? { ...s, f: 0 } : s;
+    return withFirst(l.reduce((a, b) => (b.l || '') > (a.l || '') ? b : a), l.reduce(firstSeen));
   };
   const wording = q => { const l = GROUP[cardId(q)] || [q], v = rec(q)?.v; return l.length < 2 ? q : pick(l.filter(x => x.id !== v)); };
   const oneEach = l => [...new Map(l.map(q => [cardId(q), q])).values()];
   const mark = (q, ok, sec, four = sec != null) => {
-    const t = today(), s = { ...(rec(q) || { b: 0, r: 0, w: 0, f: !four ? -1 : ok ? 1 : 0 }), v: q.id };
+    const t = today(), had = rec(q), s = { ...(had || { b: 0, r: 0, w: 0, f: !four ? -1 : ok ? 1 : 0, n1: t }), v: q.id };
     if (sec != null) s.s = Math.min(600, Math.round(sec));
     const left = Math.max(1, daysBetween(t, (upcomingExams()[0] || EXAMS[EXAMS.length - 1]).day));
-    if (ok) { s.r++; s.b = Math.min(s.b + 1, 5); } else { s.w++; s.b = 0; }
+    if (ok) { s.r++; if (s.l !== t || !s.b) s.b = Math.min(s.b + 1, 5); } else { s.w++; s.b = 0; }
     const gap = GAP_DAYS[s.b];
     s.d = addDays(t, Math.max(1, Math.min(gap, Math.ceil(left / 3)))); s.l = t; s.ok = ok;
     P.q[cardId(q)] = s; P.days[t] = (P.days[t] || 0) + 1; save(); refreshStats();
+    return had ? '' : t;  // 初めて解いた時だけ、その日を返す（markGuess に渡す）
   };
-  const markGuess = q => { const s = P.q[cardId(q)]; if (!s) return; s.b = 0; s.d = addDays(today(), 1); s.g = (s.g || 0) + 1; if (s.f === 1 && s.r + s.w === 1) s.f = 0; save(); refreshStats(); };
+  const markGuess = (q, first) => { const s = P.q[cardId(q)]; if (!s) return; s.b = 0; s.d = addDays(today(), 1); s.g = (s.g || 0) + 1; if (first && s.f === 1 && s.n1 === first) s.f = 0; save(); refreshStats(); };
 
   let voiceOn = lsGet('sc-voice', true), audio = null, tts = null;
   const face = $('face');
@@ -1390,7 +1458,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
 
   function firstTry(s) { return s.f != null ? s.f : s.w ? 0 : s.g ? 0 : 1; }  // 昔の記録には初回の印が無い：外した事のある問は、初回も外れと見る（低めに出る側）
   function forecast(N = 25, least = 20) {
-    const l = CARDS.filter(q => /^\d/.test(q.exam)).map(rec).filter(s => s && firstTry(s) >= 0).sort((a, b) => (b.l || '').localeCompare(a.l || '')).slice(0, 200);
+    const l = CARDS.filter(q => /^\d/.test(q.exam)).map(rec).filter(s => s && firstTry(s) >= 0).sort((a, b) => (b.n1 || '').localeCompare(a.n1 || '')).slice(0, 200);
     if (l.length < least) return null;
     const a = l.reduce((n, s) => n + firstTry(s), 0) + 6, b = l.length + 10 - a, pr = Array(N + 1).fill(0);
     for (let g = 1; g < 200; g++) {
@@ -1415,7 +1483,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
   function pickQuestions(n, pool = CARDS) {
     const t = today(), late = l => shuffle(l).sort((a, b) => waited(b) - waited(a));
     const due = late(pool.filter(q => rec(q)?.d <= t)), rest = late(pool.filter(q => rec(q)?.d > t));
-    const fresh = shuffle(pool.filter(q => !rec(q)));
+    const fresh = shuffle(pool.filter(q => !rec(q))).sort((a, b) => turn(a) - turn(b));
     const left = Math.max(1, daysBetween(t, (upcomingExams()[0] || EXAMS[EXAMS.length - 1]).day)), room = left - Math.min(14, Math.floor(left / 4));
     const first = Math.min(Math.ceil(CARDS.filter(q => !rec(q)).length / Math.max(1, room)), Math.ceil(n * .7));
     const list = [...fresh.slice(0, first), ...due, ...fresh.slice(first)].slice(0, n);
@@ -1462,8 +1530,8 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     const now = mapSnap(), up = Object.keys(now).filter(c => now[c].s > before[c].s);
     if (up.length) return '分野の地図が進みました：' + up.slice(0, 2).map(c => `「${c}」覚えた ${before[c].s}→${now[c].s}（全 ${now[c].all}問）`).join('、') + (up.length > 2 ? ' ほか' : '') + '。';
     const seen = Object.keys(now).filter(c => now[c].n > before[c].n).sort((x, y) => (now[y].n - before[y].n) - (now[x].n - before[x].n));
-    if (seen.length) return '分野の地図：解いた問が増えました（' + seen.slice(0, 2).map(c => `「${c}」${before[c].n}→${now[c].n}`).join('、') + (seen.length > 2 ? ' ほか' : '') + '）。続けて2回当たると「覚えた」になります。';
-    return '分野の地図：今回は動きませんでした。続けて2回当たると「覚えた」が増えます。';
+    if (seen.length) return '分野の地図：解いた問が増えました（' + seen.slice(0, 2).map(c => `「${c}」${before[c].n}→${now[c].n}`).join('、') + (seen.length > 2 ? ' ほか' : '') + '）。日をあけて続けて2回当たると「覚えた」になります。';
+    return '分野の地図：今回は動きませんでした。日をあけて続けて2回当たると「覚えた」が増えます。';
   }
   async function nextMove() {
     const t = today();
@@ -1536,7 +1604,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
         const ok = k === q.answer, sec = (Date.now() - started) / 1000;
         const prev = rec(q), wasBad = !!(prev && prev.ok === false && prev.l !== today());  // 前の日に外していた問
         choices.querySelectorAll('button').forEach(b => { b.disabled = true; if (b.dataset.k === q.answer) b.classList.add('right'); else if (b.dataset.k === k) b.classList.add('wrong'); });
-        mark(q, ok, sec - away / 1000); answers.push({ q, k, ok });
+        const first = mark(q, ok, sec - away / 1000); answers.push({ q, k, ok });
         const lost = ok ? 0 : combo;  // 途切れた連続（3以上なら静かに戻す声）
         if (ok) combo++; else combo = 0;
         if (!ok && !retried.has(q.id)) { retried.add(q.id); list.splice(Math.min(i + 3, list.length), 0, q); }
@@ -1545,7 +1613,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
         if (ok && wasBad && !praised) {
           praised = true;
           const said = voice('hora', 'bounce');
-          hint = h('div', { class: 'quiz-hint praise' }, h('b', { text: 'ひより' }), '前に外した問を、今回は自力で当てました。' + (said || ''));
+          hint = h('div', { class: 'quiz-hint praise' }, h('b', { text: 'ひより' }), '前に外した問、今回は当たりました。' + (said || ''));
         } else if (ok && streakTier(combo)) {
           const t = streakTier(combo);
           voice(['streak' + t, 'right'], 'bounce');  // 段の声が無い時はふつうの正解の声（7問目に「三問連続」と言わない）
@@ -1556,7 +1624,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
           hint = h('div', { class: 'quiz-hint' }, h('b', { text: 'ひより' }), '惜しいです。' + reasonOf(q, k));
         }
         const guessBtn = h('button', { class: 'ghost', text: '勘で当てた', onclick: () => {
-          markGuess(q); guessBtn.disabled = true; guessBtn.textContent = '明日また出します';
+          markGuess(q, first); guessBtn.disabled = true; guessBtn.textContent = '明日また出します';
           answers.filter(a => a.q === q).forEach(a => { a.guess = true; }); say('じゃあ、明日もう一度。解説だけ見ておいてください。');
         } });
         main.append(...(hint ? [hint] : []), explain(q, k, ok, h('button', { class: 'primary', onclick: next, text: i + 1 < list.length ? '次の問へ' : '結果を見る' }), ok && !redo ? guessBtn : null));
@@ -1800,12 +1868,14 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
         h('div', { class: 'row' }, h('button', { class: 'ghost', text: 'いいえ、戻る', onclick: show }), h('button', { class: 'primary', text: 'はい、採点する', onclick: () => finish(false) }))));
     }
     function finish(timeUp) {
-      if (closed) return; closed = true; clearInterval(timer); lsSet(MOCK_KEY, null);
+      if (closed) return; closed = true; clearInterval(timer);
       const sec = Math.round(MOCK_MIN * 60 - left()), ok = q => S.ans[q.id] === q.answer;
       const done = list.filter(q => S.ans[q.id]), right = list.filter(ok).length, wrongs = list.filter(q => !ok(q));
-      done.forEach(q => mark(q, ok(q), null, true));
-      const shaky = done.filter(q => ok(q) && S.flag[q.id]); shaky.forEach(markGuess);  // 印を残したまま当たった問は、覚えた事にしない
-      if (done.length) { P.mocks.push({ day: today(), exam: ex, right, n: list.length, sec }); save(); }  // 1問も答えていない回は、点として残さない
+      const twice = P.mocks.some(m => m.s === S.start);  // 前に数え終えた回（途中の状態だけ残っていた時）
+      const firstDay = {}; if (!twice) done.forEach(q => { firstDay[q.id] = mark(q, ok(q), null, true); });
+      const shaky = done.filter(q => ok(q) && S.flag[q.id]); if (!twice) shaky.forEach(q => markGuess(q, firstDay[q.id]));  // 印を残したまま当たった問は、覚えた事にしない
+      if (done.length && !twice) { P.mocks.push({ day: today(), exam: ex, right, n: list.length, sec, s: S.start }); save(); }  // 1問も答えていない回は、点として残さない
+      if (kept) lsSet(MOCK_KEY, null);  // 点を残せてから、途中の状態を消す
       const changed = done.filter(q => S.first[q.id] !== S.ans[q.id]);
       const up = changed.filter(ok).length, down = changed.filter(q => S.first[q.id] === q.answer).length;
       const pass = right >= PASS;
@@ -1850,7 +1920,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
       const strong = l.filter(q => rec(q)?.b >= 2).length, seen = l.filter(rec).length, pct = Math.round(100 * strong / l.length), is = incStat(c);
       return h('button', { class: 'cell', onclick: () => quiz(pickQuestions(10, l), { again: map, daily: true }) }, h('strong', { text: c }),
         h('div', { class: 'bar' }, h('i', { style: 'width:' + pct + '%' })), h('span', { text: `覚えた ${strong}・解いた ${seen}・全部 ${l.length}` + (is.total ? `・事件 ${is.solved}/${is.total}` : '') }));
-    })), h('p', { class: 'note', text: '「覚えた」は、続けて2回以上当たった問です。' }));
+    })), h('p', { class: 'note', text: '「覚えた」は、日をあけて続けて2回以上当たった問です。' }));
   }
 
 
@@ -2521,14 +2591,33 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     }
 
     const BGM_MIX = { gain: .7, duck: .6, duckIn: 200, duckOut: 400 };
+    const HIT_MIX = { cut: 80, back: 800, finalHold: 2500, finalBack: 2500, finalLevel: .5 };
+    let hitGain = 1, hitFade = null;
+    function fadeHit(target, duration, delay = 0) {
+      const now = performance.now();
+      updateMix(now);
+      hitFade = { from: hitGain, target, start: now + delay, duration };
+      cancelAnimationFrame(mixFrame);
+      tickMix(now);
+    }
+    function restoreHit(final = false) {
+      if (final) fadeHit(HIT_MIX.finalLevel, HIT_MIX.finalBack, HIT_MIX.finalHold);
+      else fadeHit(1, HIT_MIX.back);
+    }
     let duck = 1, duckFrom = 1, duckAt = 0;
     function updateMix(now) {
       const want = speaking ? BGM_MIX.duck : 1;
       const span = speaking ? BGM_MIX.duckIn : BGM_MIX.duckOut;
       const p = Math.max(0, Math.min(1, (now - duckAt) / span));
       duck = duckFrom + (want - duckFrom) * p;
-      const volume = mix.bgm / 100 * BGM_MIX.gain * duck;
-      let fading = p < 1;
+      if (hitFade) {
+        const { from, target, start, duration } = hitFade;
+        const t = Math.max(0, Math.min(1, (now - start) / duration));
+        hitGain = from + (target - from) * t;
+        if (t === 1) hitFade = null;
+      }
+      const volume = mix.bgm / 100 * BGM_MIX.gain * duck * hitGain;
+      let fading = p < 1 || !!hitFade;
       for (const [name, track] of tracks) {
         const progress = Math.max(0, Math.min(1, (now - track.started) / track.duration));
         track.level = track.from + (track.target - track.from) * progress;
@@ -2548,10 +2637,16 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
 
     function changeMusic(name) {
       if (typeof name !== 'string' || !/^[a-z-]+$/.test(name)) return;
+      const changed = name !== music;
       music = name;
-      if (!soundOn) return;
       const now = performance.now();
       updateMix(now);
+      if (changed) {
+        for (const track of tracks.values()) track.level *= hitGain;
+        hitGain = 1;
+        hitFade = null;
+      }
+      if (!soundOn) return;
       if (name !== 'stop' && !tracks.has(name)) {
         const audio = new Audio('audio/bgm-' + name + '.mp3');
         const track = { audio, level: 0 };
@@ -3353,7 +3448,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
         const glow = () => {
           showBurst();
           playEffect('hit');
-          activityTimer = setTimeout(() => { pmQuestion.inert = false; end(); },
+          activityTimer = setTimeout(() => { pmQuestion.inert = false; if (target) restoreHit(); end(); },
             sayShort(++okCount % 2 ? 'hit-ok1' : 'hit-ok2') ? TIMING.hit : TIMING.hitQuiet);
         };
         if (target) shatter(target, glow);
@@ -3674,9 +3769,12 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
           else if (picked.push(id) > need) picked.splice(picked.findIndex(x => !keep.includes(x)), 1);
           buttons.forEach(b => b.setAttribute('aria-pressed', String(picked.includes(b.dataset.card))));
           go.disabled = picked.length !== need;
+          tellSwap();
         } }, h('span', { class: 'num', text: '◆' }), h('span', { text: card.name }), h('small', { text: card.text })));
       go.disabled = picked.length !== need;
-      put(choices, h('strong', { text: script.ask }), h('div', { class: 'choices' }, buttons), go);
+      const swap = h('p', { class: 'swap', role: 'status' });
+      const tellSwap = () => { swap.textContent = picked.length === need ? '別の札を押すと、先に選んだ札と入れ替わります。' : ''; };
+      put(choices, h('strong', { text: script.ask }), h('div', { class: 'choices' }, buttons), swap, go);
       (buttons.find(b => !keep.includes(b.dataset.card)) || buttons[0])?.focus({ preventScroll: true });
     }
 
@@ -3889,6 +3987,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     }
 
     function shatter(weak, done) {
+      fadeHit(0, HIT_MIX.cut);
       const line = weak?.closest('.novel-statement-line, [data-shatter]');
       if (!line || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
       const box = scene.getBoundingClientRect(), r = line.getBoundingClientRect(), w = weak.getBoundingClientRect();
@@ -3920,6 +4019,16 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
       }, TIMING.shatterHold);
     }
 
+    function lastDebate(script) {
+      if (ep.nodes[placeIndex]?.debate !== script) return false;
+      for (let i = placeIndex + 1; i < ep.nodes.length; i++) {
+        const node = ep.nodes[i];
+        if (node?.title || node?.end) break;
+        if (node?.debate?.lines?.length) return false;
+      }
+      return true;
+    }
+
     function showHit(nodes) {
       verdict.dataset.phase = 'cut-in';
       verdict.hidden = cutIn.hidden = false;
@@ -3935,8 +4044,10 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
           activityTimer = setTimeout(() => {
             verdict.hidden = verdictText.hidden = trust.hidden = true;
             scene.classList.remove('in-debate', 'in-rebut');
+            const final = lastDebate(debate.script);
             debate = null;
             autoBtn.disabled = skipBtn.disabled = false;
+            restoreHit(final);
             playBranch(nodes);
           }, voiceOn ? TIMING.verdict : TIMING.verdictQuiet);  // 決め台詞を言い切るまで
         }, TIMING.flash);
@@ -4019,6 +4130,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
         if (!node || typeof node !== 'object') continue;
         if (node.end === true) return finish();
         if (node.title) {
+          if (hitGain !== 1 || hitFade) restoreHit();
           if (pm) { resetFile(node.title); figureOpen = false; curDoc = null; updateFilePanel(); }
           return showTitle(node);
         }
