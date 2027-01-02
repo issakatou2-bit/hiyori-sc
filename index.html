@@ -3,20 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ひよりの SC ゼミ｜情報処理安全確保支援士 午前Ⅱの過去問</title>
-<meta name="description" content="情報処理安全確保支援士試験（SC）の午前Ⅱを、ひより先生と遊びながら学ぶ無料のページ。早押し、寸劇、攻守カード、事件ノベル、トラブル対応。">
+<title>ひよりの SC ゼミ｜情報処理安全確保支援士 科目A-2（午前Ⅱ）の過去問</title>
+<meta name="description" content="情報処理安全確保支援士試験（SC）科目A-2（旧 午前Ⅱ）の過去問を、ひより先生と遊びながら学ぶ無料のページ。一問一答・分野別・年度別の模擬試験と、事件ノベルやカード遊び。登録は要りません。">
 <link rel="canonical" href="https://hiyori-sc.collespo.com/">
-<link rel="icon" href="hiyori.webp" type="image/webp">
+<meta name="theme-color" content="#efe8d8">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ひよりの SC ゼミ">
-<meta property="og:description" content="情報処理安全確保支援士試験（SC）の午前Ⅱを、ひより先生と遊びながら学ぶ無料のページ。早押し、寸劇、攻守カード、事件ノベル、トラブル対応。">
+<meta property="og:description" content="情報処理安全確保支援士試験（SC）科目A-2（旧 午前Ⅱ）の過去問を、ひより先生と遊びながら学ぶ無料のページ。一問一答・分野別・年度別の模擬試験と、事件ノベルやカード遊び。登録は要りません。">
 <meta property="og:url" content="https://hiyori-sc.collespo.com/">
-<meta property="og:image" content="https://hiyori-sc.collespo.com/hiyori.webp">
-<style>*, ::before, ::after { box-sizing: border-box } body { margin: 0 } img { max-width: 100% }
-.site { margin: 0; font: 800 22px/1.4 "Shippori Mincho B1", serif; color: var(--ink) }
-.site small { display: block; font: 400 13px/1.6 var(--q-font); color: var(--sub) }
-.stats .goal.unsaved { color: inherit }</style>
+<meta property="og:site_name" content="ひよりの SC ゼミ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://hiyori-sc.collespo.com/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ひより先生と、ひよりの SC ゼミの題">
+<meta name="twitter:card" content="summary_large_image">
+<style>*, ::before, ::after { box-sizing: border-box } body { margin: 0 } img { max-width: 100% }</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try { if (JSON.parse(localStorage.getItem('sc-theme')) === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@600&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 
@@ -59,7 +67,6 @@ a { color: var(--shield) }
 .bar i { position: absolute; inset: 0 auto 0 0; background: var(--shield); border-radius: 5px; transition: width .4s }
 .bar .sixty { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: var(--mark) }
 .tools { display: flex; gap: 8px; margin-left: auto }
-.chip-btn { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 2px 12px; font-size: 13px }
 
 
 .modes { display: grid; gap: 12px }
@@ -72,7 +79,6 @@ a { color: var(--shield) }
 .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px) }
 .hero:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(0,0,0,.28) }
-.hero[aria-pressed="true"] { box-shadow: inset 3px 0 0 #e6b24a }
 .hero-text { grid-column: 1; grid-row: 1; position: relative; display: grid; align-content: center; gap: 6px; padding: 20px 22px 20px 24px; z-index: 1 }
 .hero-kicker { font-family: var(--num-font); font-size: 13px; letter-spacing: .18em; color: #e6b24a }
 .hero-kicker b { font-weight: 700 }
@@ -98,7 +104,6 @@ a { color: var(--shield) }
 .mrow i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-family: var(--num-font); font-size: 13px; color: var(--mark);
   border: 1px solid var(--line); border-radius: 999px; padding: 0 8px }
 .mrow:hover { background: var(--paper) }
-.mrow[aria-pressed="true"] { background: var(--shield-soft); box-shadow: inset 3px 0 0 var(--shield) }
 @media (max-width: 640px) {
   .groups { grid-template-columns: 1fr }
   .hero { grid-template-columns: 1fr 34% ; min-height: 170px }
@@ -241,7 +246,7 @@ a { color: var(--shield) }
 .face { width: 76px; height: 76px; border-radius: 0; border: 2px solid var(--ink); box-shadow: none; background: #d8d2c4;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%) }
 .bubble { background: transparent; border: 0; border-radius: 0; padding: 0; font: 500 16px/1.65 var(--talk-font); min-height: 0 }
-.bubble small { display: inline-block; margin: 0 0 4px 4px; padding: 1px 14px; transform: skewX(-12deg); background: var(--shield); color: #fff;
+.bubble small { display: table; margin: 0 0 4px 4px; padding: 1px 14px; transform: skewX(-12deg); background: var(--shield); color: #fff;
   font: 700 13px/1.7 var(--label-font); letter-spacing: .18em }
 .bubble small::after { content: "  担当"; font-weight: 500; opacity: .75 }
 .stats { gap: 6px 22px; font: 400 13px/1.4 var(--label-font); letter-spacing: .12em; color: var(--sub); align-items: flex-end; padding: 0 2px }
@@ -249,8 +254,6 @@ a { color: var(--shield) }
 .bar { height: 8px; background: var(--hair); border-radius: 0 }
 .bar i { border-radius: 0; background: var(--shield) }
 .bar .sixty { width: 3px; top: -4px; bottom: -4px; background: var(--mark) }
-.chip-btn { border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: transparent; padding: 2px 2px; font: 700 13px/1.6 var(--label-font); letter-spacing: .08em }
-.chip-btn:hover { border-bottom-color: var(--mark) }
 
 
 .modes { gap: 18px }
@@ -260,27 +263,23 @@ a { color: var(--shield) }
 .hero:hover { transform: none; box-shadow: none }
 .hero:hover .hero-go { transform: translateX(6px) }
 .hero::before { opacity: .6 }
-.hero[aria-pressed="true"] { box-shadow: none }
 .hero strong { font-weight: 800; font-size: clamp(26px, 4.6vw, 40px); letter-spacing: .06em }
 .hero-go { transition: transform .16s ease }
 .hero-kicker { color: #f0b13a }
 
 
-.groups { counter-reset: mrow sec; grid-template-columns: 1.35fr 1fr 1fr; gap: 0; background: var(--card); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--hair); padding: 6px 0 10px }
-.group { counter-increment: sec; background: transparent; border: 0; border-radius: 0; padding: 8px 14px 4px; gap: 0 }
+.groups { counter-reset: sec; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 0; background: var(--card); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--hair); padding: 6px 0 10px }
+.group { counter-increment: sec; align-content: start; background: transparent; border: 0; border-radius: 0; padding: 8px 14px 4px; gap: 0 }
 .group + .group { border-left: 1px solid var(--hair) }
 .group h2 { margin: 0 0 6px; font: 800 19px/1.4 var(--head-font); letter-spacing: .06em; align-items: baseline }
 .group h2::before { content: "0" counter(sec); font: 700 13px/1 var(--num-font); color: var(--attack); letter-spacing: .1em; margin-right: 2px }
 .group h2 small { font: 500 13px/1 var(--label-font); letter-spacing: .14em }
-.mrow { counter-increment: mrow; grid-template-columns: 2.2em 1fr auto; column-gap: 6px; border-radius: 0; padding: 8px 4px 8px 2px;
+.mrow { grid-template-columns: 1fr auto; column-gap: 10px; border-radius: 0; padding: 9px 6px; min-height: 60px; align-content: center;
   transition: transform .16s ease, background-color .16s ease; position: relative }
-.mrow::before { content: counter(mrow, decimal-leading-zero); grid-row: 1 / span 2; align-self: start; padding-top: 3px; font: 700 13px/1.4 var(--num-font); color: var(--attack) }
-.mrow strong { grid-column: 2; font: 700 16px/1.45 var(--label-font); letter-spacing: .02em }
-.mrow span { grid-column: 2; font-size: 13px; color: var(--sub) }
-.mrow i { grid-column: 3; border: 0; border-radius: 0; padding: 0; font: 700 13px/1 var(--num-font); color: var(--sub); letter-spacing: .06em }
+.mrow strong { grid-column: 1; font: 700 16px/1.45 var(--label-font); letter-spacing: .02em }
+.mrow span { grid-column: 1; font-size: 13px; color: var(--sub); word-break: auto-phrase }
+.mrow i { grid-column: 2; border: 0; border-radius: 0; padding: 0; font: 700 13px/1 var(--num-font); color: var(--sub); letter-spacing: .06em }
 .mrow:hover { background: var(--mark-soft); transform: translateX(6px); box-shadow: inset 4px 0 0 var(--mark) }
-.mrow[aria-pressed="true"] { background: var(--mark-soft); box-shadow: inset 4px 0 0 var(--ink) }
-.mrow[aria-pressed="true"] i::after { content: " ・選択中"; color: var(--ink) }
 
 
 .stage { position: relative; border: 2px solid var(--ink); border-radius: 0; padding: 22px 20px 20px; margin-top: 12px }
@@ -901,16 +900,20 @@ body:has(.novel-scene) .teacher, body:has(.novel-scene) .stats, body:has(.novel-
 @keyframes novel-wipe { from { transform: translateX(-135%) skewX(-18deg) } to { transform: translateX(135%) skewX(-18deg) } }
 
 
-body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid) .modes { display: none }
-.quiz-grid { display: grid; grid-template-columns: minmax(0, 1fr) min(26%, 280px); gap: 20px; align-items: start }
+body:has(.quiz-grid) .teacher, body:has(.theater) .teacher { display: none }
+.quiz-grid:not(.mock) > .quiz-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start }
+.quiz-main > .timer { margin: -6px 0 2px }
+.quiz-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) min(26%, 280px); gap: 20px; align-items: start }
 .quiz-main { min-width: 0 }
 .quiz-hiyori { position: sticky; top: 12px; height: min(56vh, 380px); overflow: hidden; border-bottom: 3px solid var(--ink) }
 .quiz-hiyori img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0 }
 .quiz-hiyori span { position: absolute; left: 0; bottom: 0; padding: 2px 10px; background: var(--ink); color: var(--card); font: 700 13px/1.6 var(--label-font); letter-spacing: .12em }
-.quiz-back { margin: 0 0 6px; min-height: 40px }
 @media (max-width: 640px) {
   .quiz-grid { grid-template-columns: minmax(0, 1fr); gap: 8px }
   .quiz-hiyori { position: static; order: -1; height: 150px; width: 52%; justify-self: end }
+  
+  .quiz-grid:not(:has(.summary)) .quiz-hiyori { position: absolute; top: -6px; right: 0; width: 72px; height: 72px }
+  .quiz-grid:not(:has(.summary)):has(.quiz-hiyori) .head { min-height: 60px; padding-right: 84px; align-content: end }
 }
 
 .novel-quote { max-width: min(100%, 690px); background: #15181dcc; color: #f1ebdf; border-inline-start: 3px solid #f0b13a;
@@ -960,6 +963,9 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
 .mock-bar .ghost, .mock-top .ghost { padding: 8px 0; white-space: nowrap; font-size: 13px; letter-spacing: 0 }
 .mock-top .ghost { padding-inline: 8px }
 .mock-bar [aria-pressed="true"] { background: var(--ink); color: var(--card) }
+.map.fields { grid-template-columns: repeat(auto-fill, minmax(min(100%, 196px), 1fr)) }
+.mock-way { display: flex; flex-wrap: wrap; gap: 8px } .mock-way button { min-height: 44px }
+.mock-way [aria-pressed="true"] { background: var(--ink); color: var(--card) }
 .mock-sum { margin: 0; font-weight: 700 }
 .mock-cells { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; max-width: 420px }
 .mock-cells button { position: relative; min-height: 48px; border: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); font: 700 16px/1.2 var(--num-font); display: grid; place-content: center; justify-items: center }
@@ -1001,6 +1007,34 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
 .novel-history ol.config li.ops p { margin: 0 0 3px; font-size: 13px; line-height: 1.6; color: #c9d3da }
 .novel-history ol.config li.ops kbd { padding: 0 5px; border: 1px solid #93a4b2; font: 13px "JetBrains Mono", monospace; color: #f0b13a }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+
+.site { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px }
+.site h1 { margin: 0; font: 800 24px/1.35 var(--head-font); letter-spacing: .03em }
+.site h1 small { display: block; margin-top: 2px; font: 400 13px/1.6 var(--label-font); letter-spacing: .02em; color: var(--sub); word-break: auto-phrase }
+.site .tools { gap: 18px }
+.site > strong { font: 800 18px/1.3 var(--head-font); letter-spacing: .04em }
+.to-home { min-height: 44px; padding: 0 14px 0 10px; border: 2px solid var(--ink); background: var(--card); font: 700 14px/1.2 var(--label-font) }
+.to-home:hover { background: var(--mark-soft) }
+.switch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; font: 700 13px/1.2 var(--label-font); white-space: nowrap }
+.switch i { position: relative; width: 36px; height: 20px; border: 2px solid var(--ink); background: var(--card); transition: background-color .15s }
+.switch i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 10px; height: 10px; background: var(--ink); transition: transform .15s }
+.switch[aria-checked="true"] i { background: var(--ink) }
+.switch[aria-checked="true"] i::after { background: var(--card); transform: translateX(16px) }
+body[data-view="home"] :is(.stage, #toHome, #playName), body[data-view="play"] :is(.site h1, .stats, .modes, .redo, #foot, .credits), body:has(.novel-scene) .site { display: none }
+.stage { scroll-margin-top: 80px }
+.hero-kicker { display: flex; flex-wrap: wrap; gap: 2px 14px }
+.hero-kicker > span { white-space: nowrap }
+.hero strong { text-wrap: balance } .hero strong span { display: inline-block }
+.hero-lead { word-break: auto-phrase }
+@media (max-width: 640px) {
+  .site .tools { gap: 16px }
+  body[data-view="play"] .site { flex-wrap: nowrap; gap: 4px 12px }
+  .site > strong { font-size: 16px; min-width: 0 } .to-home { flex: none }
+  body[data-view="play"] { padding-top: 6px }
+  body[data-view="play"] .wrap { gap: 16px }
+  body[data-view="play"] #themeBtn { display: none }
+  .hero strong { font-size: 25px; letter-spacing: .02em }
+}
 
 .pm-novel.wb-ready .novel-toolbar, .pm-novel.wb-ready .novel-tools { flex-wrap: wrap }
 .pm-novel.wb-ready .novel-tools { flex: 0 1 auto; min-width: 0; justify-content: end }
@@ -1114,52 +1148,61 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
 </head>
 <body>
 <div class="wrap">
-  <h1 class="site">ひよりの SC ゼミ<small>情報処理安全確保支援士試験（SC）午前Ⅱの過去問を、遊びながら</small></h1>
-  <header class="teacher">
+  <header class="site">
+    <h1>ひよりの SC ゼミ<small>情報処理安全確保支援士試験（SC）科目A-2 の過去問を、遊びながら。無料・登録なし</small></h1>
+    <button class="to-home" id="toHome">← メニュー</button><strong id="playName"></strong>
+    <div class="tools"><button class="switch" id="themeBtn" role="switch" aria-checked="false">ダークモード<i></i></button><button class="switch" id="voiceBtn" role="switch" aria-checked="true">音声<i></i></button></div>
+  </header>
+  <section class="teacher" aria-label="ひより先生">
     <div class="face" id="face"><img id="faceImg" src="hiyori.webp" alt="ひより先生"></div>
     <div class="bubble" id="bubble"><small>ひより先生</small><span id="say">こんにちは。今日もいっしょにやりましょう。</span><button class="redo" id="redoBtn" hidden></button></div>
-  </header>
+  </section>
   <div class="stats">
     <span hidden><b id="stStreak">0</b>日つづけて</span>
     <span hidden>今日 <b id="stToday">0</b>問</span>
     <span class="exam" id="stExam"></span>
     <span class="goal" id="stGoal"></span>
-    <span class="goal unsaved" id="stSave" hidden>記録はこのブラウザに残ります</span>
+    <span class="goal unsaved" id="stSave" hidden>記録はこの端末だけに残っています</span>
     <div class="passline" id="passline" hidden><span>本番ならたぶん <b id="stRate">–</b>点（60点で合格）</span><div class="bar"><i id="rateBar" style="width:0"></i><span class="sixty"></span></div></div>
-    <div class="tools"><button class="chip-btn" id="themeBtn" aria-pressed="false">夜にする</button><button class="chip-btn" id="voiceBtn" aria-pressed="true">声あり</button></div>
   </div>
 
   
   <nav class="modes" id="modes" aria-label="遊び方">
-    <button class="mode hero" data-mode="novel" aria-pressed="true" id="heroBtn">
+    <button class="mode hero" data-mode="novel" id="heroBtn">
       <span class="hero-art" aria-hidden="true"><img src="novel/hiyori-normal.webp" alt="" loading="lazy"></span>
       <span class="hero-text">
-        <span class="hero-kicker">CASE FILE <b id="heroNo">01</b> ・ <span id="heroKind">事件ノベル</span></span>
+        <span class="hero-kicker"><span>CASE FILE <b id="heroNo">01</b></span><span id="heroKind">事件ノベル</span></span>
         <strong id="heroTitle">午前2時のログイン</strong>
         <span class="hero-lead" id="heroLead">ひよりと夜の監視室へ。話を読みながら判断して、入られた所を塞ぎます。</span>
         <span class="hero-foot"><span class="hero-go" id="heroGo">はじめる</span><span class="hero-rank" id="heroRank">約5分</span></span>
       </span>
     </button>
     <div class="groups">
-      <section class="group" aria-labelledby="gA"><h2 id="gA">午前II</h2>
-        <button class="mode mrow" data-mode="theater" aria-pressed="false"><strong>ひよりの小劇場</strong><span>寸劇のあと、仕組みを手で動かす</span><i>3分</i></button>
-        <button class="mode mrow" data-mode="quick" aria-pressed="false"><strong>早押し10問</strong><span>まだ見ていない問と、日をあけた出し直し</span><i>5分</i></button>
-        <button class="mode mrow" data-mode="cards" aria-pressed="false"><strong>攻守カード</strong><span>攻撃に、正しい守りを返す</span><i>3分</i></button>
-        <button class="mode mrow" data-mode="mistake" aria-pressed="false"><strong>間違い探し</strong><span>ひよりの説明の誤りを指す</span><i>3分</i></button>
-        <button class="mode mrow" data-mode="pairs" aria-pressed="false"><strong>どっちの札</strong><span>似た2つを、場面で見分ける</span><i>3分</i></button>
+      <section class="group" aria-labelledby="gA"><h2 id="gA">過去問を解く <small>科目A-2</small></h2>
+        <button class="mode mrow" data-mode="quick"><strong>一問一答</strong><span>10問ずつ。外した問はまた出ます</span><i>5分</i></button>
+        <button class="mode mrow" data-mode="map"><strong>分野別</strong><span>暗号、認証などから選んで10問</span><i>5分</i></button>
+        <button class="mode mrow" data-mode="mock"><strong>年度別・模擬試験</strong><span>本番と同じ25問。1問ずつも可</span><i>40分</i></button>
       </section>
-      <section class="group" aria-labelledby="gB"><h2 id="gB">科目B</h2>
-        <button class="mode mrow" data-mode="drill" aria-pressed="false"><strong>トラブル対応</strong><span>あなたが判断、ひよりが助手</span><i>5分</i></button>
+      <section class="group" aria-labelledby="gB"><h2 id="gB">遊んで覚える</h2>
+        <button class="mode mrow" data-mode="theater"><strong>ひよりの小劇場</strong><span>寸劇のあと、仕組みを手で動かす</span><i>3分</i></button>
+        <button class="mode mrow" data-mode="cards"><strong>攻守カード</strong><span>攻撃に、正しい守りを返す</span><i>3分</i></button>
+        <button class="mode mrow" data-mode="mistake"><strong>間違い探し</strong><span>ひよりの説明の誤りを指す</span><i>3分</i></button>
+        <button class="mode mrow" data-mode="pairs"><strong>どっちの札</strong><span>似た2つの用語を、場面で見分ける</span><i>3分</i></button>
       </section>
-      <section class="group" aria-labelledby="gC"><h2 id="gC">仕上げ</h2>
-        <button class="mode mrow" data-mode="mock" aria-pressed="false"><strong>本番の通し</strong><span>25問・40分で見込み点</span><i>40分</i></button>
-        <button class="mode mrow" data-mode="map" aria-pressed="false"><strong>分野の地図</strong><span>どこが埋まったか</span></button>
+      <section class="group" aria-labelledby="gC"><h2 id="gC">事件に挑む <small>科目Bの土台</small></h2>
+        <button class="mode mrow" data-mode="novel"><strong>事件ノベル</strong><span>証拠を集めて、話を解き明かす</span><i>1話5分</i></button>
+        <button class="mode mrow" data-mode="drill"><strong>トラブル対応</strong><span>あなたが判断、ひよりが助手</span><i>5分</i></button>
       </section>
     </div>
   </nav>
 
   <main class="stage" id="stage" aria-live="polite"><p class="empty">問題を読み込んでいます…</p></main>
   <p class="note" id="foot">問題は IPA が公表した情報処理安全確保支援士試験 午前Ⅱ の過去問を、問題冊子の画像から書き起こした物です。各問に出典を書いています。解説・覚え方・カード・間違い探しの文は、この勉強のために作った物です。</p>
+  <details class="note credits" id="records" hidden><summary>記録を別の端末へ移す・消す</summary>
+    <p>記録は、このブラウザの中だけに残ります。別の端末で続ける時は、ファイルに書き出して、移った先で読み込んでください。今ある記録には、足し合わせます。</p>
+    <div class="row"><button class="ghost" id="recOut">書き出す</button><button class="ghost" id="recIn">読み込む</button><button class="ghost" id="recDel">全部消す</button></div>
+    <input type="file" id="recFile" accept="application/json,.json" hidden aria-label="記録のファイル"><p id="recSay" role="status"></p>
+  </details>
   <details class="note credits" id="credits"><summary>作り方と権利の表示</summary>
     <p>個人が勉強のために作ったページです。IPA（情報処理推進機構）とは関係がなく、公認や監修も受けていません。「情報処理安全確保支援士」は登録した人だけが名乗れる国家資格の名前で、ここでは試験の名前として使っています。</p>
     <p>問題：IPA が公表した過去問。年度・期・区分・問番号は各問に書いています。問題冊子から書き起こし、図表の一部は文や自作の図に直しました。解説・台本・トラブル対応の事件は、AI（Claude）を使って作った物で、IPA の見解ではありません。間違いがあるかもしれないので、大事な所は公式の資料で確かめてください。</p>
@@ -1268,7 +1311,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
   const today = () => fmt(new Date());
   const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return fmt(d); };
   const daysBetween = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5);
-  const EXAMS = [{ key: 'A-2', day: '2027-02-20' }, { key: 'B', day: '2027-03-16' }];
+  const EXAMS = [{ key: '科目A-2', day: '2027-02-20' }, { key: '科目B', day: '2027-03-16' }];
   const upcomingExams = () => EXAMS.filter(e => e.day >= fmt(new Date()));
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -1366,7 +1409,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
   }
   let connecting = false;
   async function connect() {
-    if (docRef || connecting) return;
+    if (PUBLIC || docRef || connecting) return;
     connecting = true;
     try {
       const [db, user] = await within(Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]), 20000);
@@ -1435,7 +1478,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     try { btn.textContent = '読んでいます…'; await tts.speak(text, { voice: 'airy' }); } catch (e) { if (e && e.code === 'not_granted') btn.hidden = true; }
     btn.textContent = '解説を読み上げ';
   };
-  $('voiceBtn').addEventListener('click', e => { voiceOn = !voiceOn; lsSet('sc-voice', voiceOn); e.currentTarget.setAttribute('aria-pressed', voiceOn); e.currentTarget.textContent = voiceOn ? '声あり' : '声なし'; if (!voiceOn && audio) audio.pause(); });
+  $('voiceBtn').addEventListener('click', e => { voiceOn = !voiceOn; lsSet('sc-voice', voiceOn); e.currentTarget.setAttribute('aria-checked', voiceOn); if (!voiceOn && audio) audio.pause(); });
 
   function refreshStats() {
     const t = today(); let streak = 0;
@@ -1443,14 +1486,14 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     for (const [id, n] of [['stStreak', streak], ['stToday', P.days[t] || 0]]) { $(id).textContent = n; $(id).parentNode.hidden = !n; }
     const due = tenLeft();
     const solo = due ? null : soloNext();
-    $('redoBtn').hidden = !due && !solo; $('redoBtn').textContent = solo ? `一人で ${solo.items.length}問を始める` : '今日の10問を始める';
+    $('redoBtn').hidden = !due && !solo && !PUBLIC; $('redoBtn').textContent = solo ? `一人で ${solo.items.length}問を始める` : due ? '今日の10問を始める' : '過去問を10問解く（約5分）';
     greet(due, solo);
     const ex = upcomingExams();
     put($('stExam'), ex.length ? [h('span', {}, ex[0].key + ' まで ', h('b', { text: daysBetween(t, ex[0].day) }), '日'),
       ex[1] ? h('small', { text: ex[1].key + ' まで ' + daysBetween(t, ex[1].day) + '日' }) : null] : null);
     const done = (P.done || {})[t] || 0;
     $('stGoal').className = 'goal' + (done ? ' done' : '');
-    $('stGoal').textContent = done ? '今日の1回 ✓ 完了（' + done + '回）' : PUBLIC ? '今日の1回：早押し10問か、事件1話' : '今日の1回：早押し10問・事件1話・設問2つのどれか';
+    $('stGoal').textContent = done ? '今日の目標 ✓ 達成（' + done + '回）' : PUBLIC ? '今日の目標：一問一答10問か、事件1話' : '今日の目標：一問一答10問・事件1話・設問2つのどれか';
     const f = forecast();
     $('passline').hidden = !f;
     if (f) { $('stRate').textContent = f.lo + '〜' + f.hi; $('rateBar').style.marginLeft = f.lo + '%'; $('rateBar').style.width = (f.hi - f.lo) + '%'; }
@@ -1473,7 +1516,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
   function greet(due, solo) {
     if (greeted && $('say').textContent !== greeted) return;
     const now = new Date().getHours();
-    const line = PUBLIC && !Object.keys(P.days).length ? 'はじめまして、ひよりです。短い寸劇か、早押しからどうぞ。' : due ? '先に今日の10問。前に解いた問も混ぜてあります。' : solo ? `いっしょに読んだ「${solo.c.title}」。今度は、一人で解いてみませんか。` : now >= 18 || now < 5 ? 'こんばんは。今夜も監視室で待ってます。' : now < 11 ? 'おはようございます。事件の続き、いっしょに見ましょう。' : 'こんにちは。事件の続き、いっしょに見ましょう。';
+    const line = PUBLIC && !Object.keys(P.days).length ? 'はじめまして、ひよりです。まずは10問、いっしょに解いてみませんか。' : due ? '先に今日の10問。前に解いた問も混ぜてあります。' : solo ? `いっしょに読んだ「${solo.c.title}」。今度は、一人で解いてみませんか。` : now >= 18 || now < 5 ? 'こんばんは。今夜も監視室で待ってます。' : (now < 11 ? 'おはようございます。' : 'こんにちは。') + (Object.keys(P.novel || {}).length || Object.keys(P.at || {}).length ? '事件の続き、いっしょに見ましょう。' : '今日も、いっしょにやりましょう。');
     if (line !== greeted) say(greeted = line);
   }
 
@@ -1528,10 +1571,10 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
   const incStat = c => { const l = INC.filter(x => incCat(x) === c); return { solved: l.filter(x => P.inc[x.id]).length, total: l.length }; };
   function mapLine(before) {
     const now = mapSnap(), up = Object.keys(now).filter(c => now[c].s > before[c].s);
-    if (up.length) return '分野の地図が進みました：' + up.slice(0, 2).map(c => `「${c}」覚えた ${before[c].s}→${now[c].s}（全 ${now[c].all}問）`).join('、') + (up.length > 2 ? ' ほか' : '') + '。';
+    if (up.length) return '分野別の記録が進みました：' + up.slice(0, 2).map(c => `「${c}」覚えた ${before[c].s}→${now[c].s}（全 ${now[c].all}問）`).join('、') + (up.length > 2 ? ' ほか' : '') + '。';
     const seen = Object.keys(now).filter(c => now[c].n > before[c].n).sort((x, y) => (now[y].n - before[y].n) - (now[x].n - before[x].n));
-    if (seen.length) return '分野の地図：解いた問が増えました（' + seen.slice(0, 2).map(c => `「${c}」${before[c].n}→${now[c].n}`).join('、') + (seen.length > 2 ? ' ほか' : '') + '）。日をあけて続けて2回当たると「覚えた」になります。';
-    return '分野の地図：今回は動きませんでした。日をあけて続けて2回当たると「覚えた」が増えます。';
+    if (seen.length) return '分野別の記録：解いた問が増えました（' + seen.slice(0, 2).map(c => `「${c}」${before[c].n}→${now[c].n}`).join('、') + (seen.length > 2 ? ' ほか' : '') + '）。日をあけて続けて2回当たると「覚えた」になります。';
+    return '分野別の記録：今回は動きませんでした。日をあけて続けて2回当たると「覚えた」が増えます。';
   }
   async function nextMove() {
     const t = today();
@@ -1549,7 +1592,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     const pr = Object.values(P.pair || {});
     if (!pr.some(x => x.l === today()) && pr.filter(x => x.b >= PAIR_KNOWN).length < 8) return { text: '似た2つを取り違えないように、「どっちの札」を1回（約3分）。', label: '札を引く', go: () => { selectMode('pairs'); pairs(); } };
     const snap = mapSnap(), weak = Object.entries(snap).filter(([, r]) => r.all >= 5).sort((a, b) => a[1].s / a[1].all - b[1].s / b[1].all)[0];
-    if (weak) { const [c, r] = weak; return { text: `分野の地図で薄い「${c}」（覚えた ${r.s} / ${r.all}）を10問。`, label: '10問へ', go: () => { selectMode('map'); quiz(pickQuestions(10, CARDS.filter(q => catOf(q) === c)), { again: map, daily: true }); } }; }
+    if (weak) { const [c, r] = weak; return { text: `まだ覚えた問が少ない「${c}」（覚えた ${r.s} / ${r.all}）を10問。`, label: '10問へ', go: () => { selectMode('map'); quiz(pickQuestions(10, CARDS.filter(q => catOf(q) === c)), { again: map, daily: true }); } }; }
     return null;
   }
   function todayBlock(line) {
@@ -1557,7 +1600,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     const n = P.done[t] = (P.done[t] || 0) + 1; save(); refreshStats();
     const slot = h('div', { class: 'next' });
     nextMove().then(m => { if (m) put(slot, h('b', { text: '次の一手' }), h('span', { text: m.text }), h('button', { class: 'primary', text: m.label, onclick: m.go })); }).catch(() => {});
-    return h('section', { class: 'today', 'aria-label': '今日の1回' }, h('b', { text: n === 1 ? '今日の1回　完了' : '今日の' + n + '回目　完了' }),
+    return h('section', { class: 'today', 'aria-label': '今日の目標' }, h('b', { text: n === 1 ? '今日の目標　達成' : '今日の' + n + '回目　完了' }),
       h('p', { text: line }), slot, h('p', { class: 'note', text: 'ここで終えても大丈夫です。続けたい時は、次の一手から。' }));
   }
   function reasonOf(q, k) {
@@ -1576,7 +1619,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     const face = h('img', { src: 'novel/hiyori-normal.webp', alt: '' });
     const teacher = h('aside', { class: 'quiz-hiyori', 'aria-hidden': 'true' }, face);
     const setFace = name => { face.src = 'novel/hiyori-' + name + '.webp'; };
-    const toMenu = h('button', { class: 'ghost quiz-back', text: '← メニューへ', onclick: () => { selectMode('novel'); MODES.novel(); } });
+    const toMenu = h('button', { class: 'ghost', text: '← メニュー', onclick: () => home() });
     let main = null;
     function show() {
       setFace('normal');
@@ -1588,7 +1631,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
         combo >= 2 ? h('span', { class: 'combo ' + tierClass(combo), text: combo + '問連続' }) : null);
       const choices = h('div', { class: 'choices' }, ...['ア', 'イ', 'ウ', 'エ'].map(k =>
         h('button', { class: 'choice', 'data-k': k, onclick: () => answer(k) }, h('span', { class: 'k', text: k }), h('span', { text: q.choices[k] }))));
-      main = h('div', { class: 'quiz-main' }, toMenu, head, h('div', { class: 'timer' }, bar), h('div', { class: 'qtext', text: q.question }),
+      main = h('div', { class: 'quiz-main' }, head, h('div', { class: 'timer' }, bar), h('div', { class: 'qtext', text: q.question }),
         q.figure ? h('div', { class: 'figure' }, h('b', { text: '図・表の中身（文で書き起こし）' }), q.figure) : null,
         choices, h('div', { class: 'source', text: q.source + '（' + q.modified + '）' }));
       put(stage, h('div', { class: 'quiz-grid' }, main, teacher));
@@ -1756,7 +1799,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
   async function pairs() {
     put(stage, h('p', { class: 'empty', text: '札を用意しています。' }));
     pairData ||= await fetch('pairs.json').then(r => r.ok ? r.json() : null).catch(() => null);
-    if (document.querySelector('.mode[aria-pressed="true"]')?.dataset.mode !== 'pairs') return;  // 読んでいる間に別の遊びへ移った
+    if (nowMode !== 'pairs') return;  // 読んでいる間に別の遊びへ移った
     if (!pairData) { put(stage, h('p', { class: 'empty', text: '札を読み込めませんでした。もう一度、押してください。' })); return; }
     P.pair ||= {};
     const rec = g => P.pair[g.id] ||= { b: 0, l: '', s: {} };
@@ -1890,7 +1933,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
         wrongs.length ? h('div', { class: 'result' }, h('strong', { text: '外した問の見直し' }), ...wrongs.map(q => h('details', {}, h('summary', { text: `問${q.number}　` + (S.ans[q.id] ? '' : '（未解答）') + q.question.slice(0, 40) + '…' }), explain(q, S.ans[q.id], false)))) : null,
         h('div', { class: 'row' }, wrongs.length ? h('button', { class: 'primary', onclick: () => quiz(wrongs, { again }), text: '外した問をもう一度（' + wrongs.length + '問）' }) : null,
           h('button', { class: wrongs.length ? 'ghost' : 'primary', text: '回を選ぶ', onclick: again }),
-          h('button', { class: 'ghost', text: '← メニューへ', onclick: () => { selectMode('novel'); MODES.novel(); } }))),
+          h('button', { class: 'ghost', text: '← メニュー', onclick: () => home() }))),
         h('aside', { class: 'quiz-hiyori', 'aria-hidden': 'true' }, h('img', { src: 'novel/hiyori-' + (pass ? 'praise' : 'worry') + '.webp', alt: '' }))));
       stage.scrollIntoView({ block: 'start' });
     }
@@ -1899,27 +1942,30 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     top(); setTimeout(top, 350);
   }
 
+  let byOne = false;  // 年度別に、1問ずつ解説を見ながら解く
   function mockMenu() {
-    const exams = [...new Set(Q.map(q => q.exam))].filter(e => /^\d/.test(e)).sort().reverse();
+    const exams = [...new Set(Q.map(q => q.exam))].filter(e => /^\d/.test(e)).sort((a, b) => b.slice(0, 4) - a.slice(0, 4) || b.endsWith('a') - a.endsWith('a'));
     const saved = lsGet(MOCK_KEY, null), rest = saved && mockList(saved.exam).length ? Math.max(0, MOCK_MIN * 60 - (Date.now() - saved.start) / 1000) : null;
-    say('40分です。終わるまで、私は黙っています。');
+    say(byOne ? '年度を選んでください。1問ごとに解説を出します。' : '40分です。終わるまで、私は黙っています。');
+    const way = (on, text) => h('button', { class: 'ghost', 'aria-pressed': byOne === on, text, onclick: () => { byOne = on; mockMenu(); } });
     put(stage, rest != null ? h('div', { class: 'mock-ask' }, h('strong', { text: '途中の回があります' }),
         h('p', { text: mockList(saved.exam)[0].examLabel + '　' + Object.keys(saved.ans).length + '問に解答済み　' + (rest ? '残り ' + clockText(rest) : '時間切れ') }),
         h('div', { class: 'row' }, h('button', { class: 'ghost', text: '捨てる', onclick: () => { lsSet(MOCK_KEY, null); mockMenu(); } }), h('button', { class: 'primary', text: rest ? '続きから' : '採点する', onclick: () => mockExam(saved.exam, saved) }))) : null,
-      h('strong', { text: 'どの回を解きますか' }),
-      h('p', { class: 'note', text: '前の問題に戻れます。迷ったら「後で見直す」。目安は、1周目30分・見直し8分・未解答の確認2分です。' }),
-      h('div', { class: 'map' }, ...exams.map(ex => { const best = P.mocks.filter(m => m.exam === ex).map(m => m.right); return h('button', { class: 'cell', onclick: () => mockExam(ex) }, h('strong', { text: mockList(ex)[0].examLabel }), h('span', { text: best.length ? '最高 ' + Math.max(...best) + ' / 25' : 'まだ' })); })),
+      h('strong', { text: 'どの年度を解きますか' }),
+      h('div', { class: 'mock-way', role: 'group', 'aria-label': '解き方' }, way(false, '模擬試験（40分・最後に採点）'), way(true, '1問ずつ（すぐに解説）')),
+      h('p', { class: 'note', text: byOne ? '25問を順に解きます。時間の制限はありません。途中でやめても、解いた分の記録は残ります。' : '前の問題に戻れます。迷ったら「後で見直す」。目安は、1周目30分・見直し8分・未解答の確認2分です。' }),
+      h('div', { class: 'map' }, ...exams.map(ex => { const best = P.mocks.filter(m => m.exam === ex).map(m => m.right); return h('button', { class: 'cell', onclick: () => byOne ? quiz(mockList(ex), { again: mockMenu }) : mockExam(ex) }, h('strong', { text: mockList(ex)[0].examLabel }), h('span', { text: best.length ? '模擬試験の最高 ' + Math.max(...best) + ' / 25' : '模擬試験は未受験' })); })),
       h('p', { class: 'note', text: '本番は 2027/2/20〜3/2（令和8年度後期 科目A-2、CBT）。25問・40分・6割で合格。申込は 2/3 10時から 2/27 まで（IPA、12/24 確認）。' }));
   }
 
   function map() {
     const by = {}; for (const [c] of CATS) by[c] = [];
     for (const q of CARDS) by[catOf(q)].push(q);
-    say('色が濃い所は覚えた所です。薄い所から10問やりましょうか。');
-    put(stage, h('div', { class: 'map' }, ...Object.entries(by).filter(([, l]) => l.length).map(([c, l]) => {
+    say('棒が短い所は、まだ覚えていない分野です。そこから10問やりましょうか。');
+    put(stage, h('strong', { text: '分野を選ぶと、その中から10問出します' }), h('div', { class: 'map fields' }, ...Object.entries(by).filter(([, l]) => l.length).map(([c, l]) => {
       const strong = l.filter(q => rec(q)?.b >= 2).length, seen = l.filter(rec).length, pct = Math.round(100 * strong / l.length), is = incStat(c);
       return h('button', { class: 'cell', onclick: () => quiz(pickQuestions(10, l), { again: map, daily: true }) }, h('strong', { text: c }),
-        h('div', { class: 'bar' }, h('i', { style: 'width:' + pct + '%' })), h('span', { text: `覚えた ${strong}・解いた ${seen}・全部 ${l.length}` + (is.total ? `・事件 ${is.solved}/${is.total}` : '') }));
+        h('div', { class: 'bar' }, h('i', { style: 'width:' + pct + '%' })), h('span', { text: `全${l.length}問　解いた ${seen}・覚えた ${strong}` }), is.total ? h('span', { text: `トラブル対応 ${is.solved} / ${is.total}` }) : null);
     })), h('p', { class: 'note', text: '「覚えた」は、日をあけて続けて2回以上当たった問です。' }));
   }
 
@@ -2031,7 +2077,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
       const ri = RANKS.indexOf(rank);
       const said = voice(ri <= 1 ? 'hora' : ri === 2 ? 'right' : 'kusho', ri <= 2 ? 'bounce' : null);
       const cat = incCat(x), st = incStat(cat);
-      const todayEl = episodeId ? todayBlock(prev ? `分野の地図：「${cat}」の事件をもう一度解きました（解決 ${st.solved} / ${st.total}話）。` : `分野の地図が進みました：「${cat}」の事件が1つ解決（${st.solved} / ${st.total}話）。`) : null;
+      const todayEl = episodeId ? todayBlock(prev ? `分野別の記録：「${cat}」の事件をもう一度解きました（解決 ${st.solved} / ${st.total}話）。` : `分野別の記録が進みました：「${cat}」の事件が1つ解決（${st.solved} / ${st.total}話）。`) : null;
       const rel = (x.related || []).map(id => Q.find(q => q.id === id)).filter(Boolean);
       const vids = [...new Map(rel.flatMap(q => q.apsc || []).filter(v => /^https:\/\//.test(v.url)).map(v => [v.url, v])).values()].slice(0, 3);
       talk?.setChips(['試験だとどう問われる？', '実務だと次に何をする？', '私の考えを聞いて：']);
@@ -4485,7 +4531,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
   const theaterMix = () => ({ voice: 100, se: 80, ...lsGet('sc-novel-mix', {}) });
   const theater = window.HiyoriTheater?.create({
     h, put, stage, quiz, save, progress: () => P, findQuestion: id => Q.find(q => q.id === id),
-    home: () => { selectMode('novel'); MODES.novel(); },
+    home: () => home(),
     effect: name => {
       if (!lsGet('sc-novel-sound', true) || document.hidden) return;
       const a = new Audio('audio/sfx-' + name + '.mp3');
@@ -4504,6 +4550,7 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
   const MODES = { quick: () => quiz(pickQuestions(10), { again: MODES.quick, daily: true }), cards, mistake, pairs, mock: mockMenu, novel: novelList, drill: drillList, cases: caseList, listen, map, theater: () => theater?.list() };
   const novelViewport = document.querySelector('meta[name="viewport"]') ? null :
     h('meta', { name: 'viewport', content: 'width=device-width, initial-scale=1' });
+  let nowMode = null;  // '' は入口、null はまだ読み込み中
   function selectMode(name) {
     closeNovel?.();
     theater?.stop(); fadeStop(theaterClip); theaterClip = null;
@@ -4511,18 +4558,34 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
       if (name === 'novel' || name === 'theater') document.head.append(novelViewport);
       else novelViewport.remove();
     }
-    document.querySelectorAll('.mode').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === name));
+    const from = nowMode; nowMode = name;
+    document.body.dataset.view = name ? 'play' : 'home';
+    $('playName').textContent = name ? document.querySelector(`.mrow[data-mode="${name}"] strong`)?.textContent || '' : '';
+    if (from === name) return;
+    scrollTo({ top: 0, behavior: 'instant' });
+    if (name && location.hash !== '#' + name) try { history[from ? 'replaceState' : 'pushState']({ sc: from ? !!history.state?.sc : true }, '', '#' + name); } catch {}
   }
+  const showHome = () => { selectMode(''); stage.replaceChildren(); greeted = $('say').textContent; refreshStats(); fillHero(); };  // ひよりの言葉も入口のあいさつに戻す
+  function home() {
+    if (!nowMode) return;
+    showHome();
+    try { if (history.state?.sc) history.back(); else if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch {}
+  }
+  const openMode = name => { selectMode(name); MODES[name](); };
+  const askedMode = () => { const m = location.hash.slice(1); return Object.hasOwn(MODES, m) && document.querySelector(`.mrow[data-mode="${m}"]`) ? m : ''; };
+  addEventListener('popstate', () => { const m = askedMode(); if (m === nowMode) return; if (m) ready.then(() => { selectMode(m); MODES[m](); }); else showHome(); });
+  $('toHome').addEventListener('click', home);
   $('modes').addEventListener('click', e => {
     const b = e.target.closest('.mode'); if (!b) return;
-    selectMode(b.dataset.mode);
-    if (b === heroPick.btn && heroPick.ep) { playNovel(heroPick.ep, heroPick.incident); stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    MODES[b.dataset.mode]();
-    if (b.classList.contains('mrow') && b.dataset.mode !== 'theater') stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!Q.length) { ready.then(() => b.click()); return; }  // 問題を読み終える前に押されたら、読めてから開く
+    if (b === heroPick.btn && heroPick.ep) { selectMode('novel'); playNovel(heroPick.ep, heroPick.incident); return; }
+    openMode(b.dataset.mode);
   });
 
-  $('redoBtn').addEventListener('click', () => { const solo = tenLeft() ? null : soloNext(); if (solo) openSolo(solo); else { selectMode('quick'); MODES.quick(); } stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('redoBtn').addEventListener('click', () => { const solo = tenLeft() ? null : soloNext(); if (solo) openSolo(solo); else if (Q.length) openMode('quick'); });
 
+  const words = s => !window.Intl?.Segmenter ? [s] : [...new Intl.Segmenter('ja', { granularity: 'word' }).segment(s)].map(x => x.segment)
+    .reduce((l, w) => { if (l.length && (/^[ぁ-ん　]{1,2}$/.test(w) || /[0-9]$/.test(l.at(-1)))) l[l.length - 1] += w; else l.push(w); return l; }, []);
   const heroPick = { btn: $('heroBtn'), ep: null, incident: null };
   async function fillHero() {
     const eps = playable(await loadNovels()), next = nextNovel(eps);
@@ -4530,38 +4593,62 @@ body:has(.quiz-grid) .teacher, body:has(.quiz-grid) .stats, body:has(.quiz-grid)
     const { ep, at } = next, pm = ep.kind === 'pm', same = eps.filter(x => (x.kind === 'pm') === pm), idx = same.indexOf(ep) + 1, best = P.novel?.[ep.id];
     Object.assign(heroPick, { ep, incident: incidentOf(ep) });
     $('heroNo').textContent = String(idx).padStart(2, '0'); $('heroKind').textContent = pm ? '午後ノベル' : '事件ノベル';
-    $('heroTitle').textContent = ep.title.replace(/^第\d+話\s*/, '').replace('　', '\n');
+    $('heroTitle').replaceChildren(...words(ep.title.replace(/^第\d+話\s*/, '')).map(w => h('span', { text: w })));
     if (ep.lead) $('heroLead').textContent = ep.lead;
     $('heroGo').textContent = at ? '続きから' : best ? 'もう一度' : 'はじめる';
-    $('heroRank').textContent = at ? at.pct + '%まで読みました' : (best?.rank ? '最高ランク ' + best.rank + ' ・ ' : '') + '第' + idx + '話 / 全' + same.length + '話' + (pm ? ' ・ 設問2つで今日の1回' : '');
+    $('heroRank').textContent = at ? at.pct + '%まで読みました' : (best?.rank ? '最高ランク ' + best.rank + ' ・ ' : '') + '第' + idx + '話 / 全' + same.length + '話' + (pm ? ' ・ 設問2つで今日の目標' : '');
   }
 
   const applyTheme = t => {
     if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
-    $('themeBtn').textContent = t === 'dark' ? '紙にする' : '夜にする';
-    $('themeBtn').setAttribute('aria-pressed', t === 'dark');
+    $('themeBtn').setAttribute('aria-checked', t === 'dark');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#101216' : '#efe8d8');
   };
   applyTheme(lsGet('sc-theme', 'light'));
   $('themeBtn').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; lsSet('sc-theme', t); applyTheme(t); });
 
   async function start() {
     P = Object.assign(emptyP(), lsGet('sc-progress', P));
-    $('voiceBtn').setAttribute('aria-pressed', voiceOn); $('voiceBtn').textContent = voiceOn ? '声あり' : '声なし';
+    $('voiceBtn').setAttribute('aria-checked', voiceOn);
     try {
       const [q, v, c, inc] = await Promise.all([fetch('questions.json').then(r => r.json()), fetch('voice.json').then(r => r.json()).catch(() => ({})), fetch('cases.json').then(r => r.json()).catch(() => []), fetch('incidents.json').then(r => r.json()).catch(() => [])]);
       Q = q; groupQuestions(); VOICE = v; CASES = c; INC = inc;
     } catch (e) { put(stage, h('p', { class: 'empty', text: '問題を読み込めませんでした。ページを開き直してください。' })); return; }
     refreshStats();
     const n = Q.length, exams = new Set(Q.filter(q => /^\d/.test(q.exam)).map(q => q.exam)).size;
-    $('foot').textContent = `問題は、IPA が公表した情報処理安全確保支援士試験 午前Ⅱ の過去問（${exams}回分）と、めたん先生（APSC）が動画で扱った応用情報 午前のセキュリティ・ネットワークの問、あわせて${n}問です（年度違いの同じ問をまとめると${CARDS.length}問。記録はまとめて付けます）。午前Ⅱ は問題冊子の画像から書き起こしました。各問に出典を書いています。解説・覚え方・カード・間違い探しの文は、この勉強のために作った物です。`;
-    selectMode('novel');
-    MODES.novel();
+    $('foot').textContent = `問題は、IPA が公表した情報処理安全確保支援士試験 午前Ⅱ の過去問 ${exams}回分と、応用情報技術者試験 午前のセキュリティ・ネットワークの問、あわせて${n}問です（同じ問の再出題をまとめると${CARDS.length}問）。各問に出典を書いています。解説や覚え方は、このページのために作った物です。`;
     fillHero();
+    const m = askedMode(); m ? openMode(m) : selectMode('');
     connect();
     window.claude?.use?.('sample').then(x => { sample = x; }).catch(() => {});
     window.claude?.use?.('tts').then(t => { tts = t; }).catch(() => {});
   }
-  start();
+  const ready = start();
+
+  if (PUBLIC) {
+    $('records').hidden = false;
+    const tell = t => { $('recSay').textContent = t; };
+    $('recOut').addEventListener('click', () => {
+      const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(P)], { type: 'application/json' })), download: 'hiyori-sc-' + today() + '.json' });
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); tell('書き出しました。');
+    });
+    $('recIn').addEventListener('click', () => $('recFile').click());
+    $('recFile').addEventListener('change', async e => {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      try {
+        const x = JSON.parse(await f.text()), e0 = emptyP();
+        if (!plain(x) || !plain(x.q) || !plain(x.days) || !Object.values(x.q).every(plain)) throw 0;
+        const clean = Object.fromEntries(Object.keys(e0).map(k => [k, Array.isArray(e0[k]) === Array.isArray(x[k]) && x[k] && typeof x[k] === 'object' ? x[k] : e0[k]]));
+        adopt(P, mergeP(P, { ...clone(clean), t: Number(x.t) || 0 })); save(); refreshStats(); fillHero();
+        tell(`読み込みました。解いた問は、合わせて ${CARDS.filter(rec).length}問です。`);
+      } catch { tell('読み込めませんでした。このサイトで書き出したファイルを選んでください。'); }
+    });
+    let sure = 0;
+    $('recDel').addEventListener('click', e => {
+      if (Date.now() - sure > 8000) { sure = Date.now(); e.currentTarget.textContent = '本当に全部消す'; tell('もう一度押すと、解いた記録と読みかけの話が消えます。元に戻せません。'); return; }
+      sure = 0; e.currentTarget.textContent = '全部消す'; adopt(P, emptyP()); save(); lsSet(MOCK_KEY, null); refreshStats(); fillHero(); tell('消しました。');
+    });
+  }
 })();
 </script>
 </body>
