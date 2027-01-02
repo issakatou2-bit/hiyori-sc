@@ -340,7 +340,7 @@ a { color: var(--shield) }
 .attack { border-width: 2px 2px 2px 8px }
 .def { border-width: 2px; background: var(--card) }
 .def.ok { box-shadow: inset 0 0 0 3px var(--shield) }
-.seg { border-color: var(--hair) }
+.seg { border-color: var(--hair); min-height: 40px }
 
 .pscene { margin: 0; padding: 16px; background: var(--card); border: 1px solid var(--hair); border-top: 3px solid var(--ink); font-size: 17px; line-height: 1.9; overflow-wrap: anywhere }
 .pscene mark { color: inherit; background: linear-gradient(transparent 58%, #f0b13a99 58%) }
@@ -370,7 +370,7 @@ a { color: var(--shield) }
 .lesson { border-left: 4px solid var(--shield); font-family: var(--head-font); font-weight: 800 }
 .lesson small { display: block; font: 700 13px/1.5 var(--label-font); letter-spacing: .12em; color: var(--sub) }
 .phase { font: 700 13px/1.4 var(--num-font); letter-spacing: .2em; color: var(--attack) }
-.note { font: 400 11.5px/1.7 var(--label-font); letter-spacing: .03em }
+.note { font: 400 12px/1.7 var(--label-font); letter-spacing: .03em }
 .novel-list .cell { border-left: 0; padding-left: 2px; grid-template-columns: 1fr auto; column-gap: 12px }
 .novel-list .cell > * { grid-column: 1 }
 .novel-list .cell::after { content: "›"; grid-column: 2; grid-row: 1 / span 3; align-self: center; font: 700 22px/1 var(--label-font); color: var(--attack) }
@@ -391,7 +391,7 @@ a { color: var(--shield) }
 
 html:has(.novel-scene) { overflow: hidden }
 body:has(.novel-scene) .teacher, body:has(.novel-scene) .stats, body:has(.novel-scene) .modes, body:has(.novel-scene) #foot, body:has(.novel-scene) #credits { display: none }
-.credits summary { cursor: pointer; padding: 6px 0 } .credits p { margin: 0 0 8px }
+.credits summary { cursor: pointer; padding: 10px 0 } .credits p { margin: 0 0 8px }
 .stage:has(.novel-scene) { border: 0; padding: 0; margin: 0 }
 .novel-scene { position: fixed; inset: 0; z-index: 30; margin: auto; isolation: isolate; display: grid; grid-template-rows: auto minmax(0, 1fr);
   width: min(100vw, calc(100dvh * 16 / 9)); height: min(100dvh, calc(100vw * 9 / 16));
@@ -955,7 +955,7 @@ body:has(.quiz-grid) .teacher, body:has(.theater) .teacher { display: none }
 .mock-clock { margin-left: auto; font-size: 15px; font-weight: 700 }
 .mock-clock.late { color: var(--attack-ink) }
 .mock-flag { padding: 1px 8px; background: var(--attack); color: #fff; font: 700 13px/1.6 var(--label-font) }
-:root[data-theme="dark"] .mock-flag { color: #16181d }
+:root[data-theme="dark"] :is(.mock-flag, .bubble > small, .videos a .kind) { color: #16181d }
 .mock-body { min-height: 46vh; display: grid; align-content: start; gap: 14px }
 .mock .choice[aria-pressed="true"], .mock .choice[aria-pressed="true"]:hover:not(:disabled) { background: var(--mark-soft); box-shadow: inset 6px 0 0 var(--mark) }
 .mock .choice:hover:not(:disabled) { transform: none }
